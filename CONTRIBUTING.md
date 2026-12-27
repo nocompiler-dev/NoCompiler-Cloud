@@ -34,13 +34,17 @@ a new directory, then check that the printed command returns `proved`.
 ## Release to PyPI
 
 1. Update `project.version` in `pyproject.toml` and merge the change into `main`.
-2. Run **Publish to PyPI** manually on `main` to build and test the distributions
+2. Optionally run **Publish to PyPI** manually on `main` to check the distributions
    without publishing. Review the `distributions` artifact.
-3. Publish a GitHub Release for that commit with the matching tag, such as
-   `v0.1.0` for version `0.1.0`. Publishing a full release uploads the tested
-   wheel and source distribution to PyPI. Prereleases skip the upload.
+3. From the tested commit, create and push a new stable version tag. For example,
+   for version `0.1.1` run `git tag -a v0.1.1 -m "NoCompiler Cloud v0.1.1"`
+   followed by `git push origin v0.1.1`.
+
+A matching `vX.Y.Z` tag triggers the build, wheel tests, GitHub Release and PyPI
+upload in order. If the upload fails, fix the cause and rerun the failed jobs
+on the same Actions run. Keep published tags unchanged.
 
 The PyPI Trusted Publisher must match `nocompiler-dev/NoCompiler-Cloud`,
-`publish.yml` and the `pypi` GitHub environment. Only the publish job requests
-an OIDC token. Restrict the environment to release tags matching `v*` in
-repository settings.
+`publish.yml` and the `pypi` GitHub environment. Only the release job can write
+repository contents. Only the publish job requests an OIDC token.
+Restrict the environment to tags matching `v*` in repository settings.
