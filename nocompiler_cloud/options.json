@@ -3808,23 +3808,6 @@
       }
     ]
   },
-  "completions": {
-    "about": "Write a completion script for a shell",
-    "args": [
-      {
-        "choices": [
-          "bash",
-          "zsh",
-          "fish"
-        ],
-        "help": "Which shell",
-        "metavar": "SHELL",
-        "name": "shell",
-        "positional": true,
-        "required": true
-      }
-    ]
-  },
   "equiv": {
     "about": "Equivalence or refinement at every scope: `check`, `prove`; certificates: `cert`",
     "args": []
@@ -5643,10 +5626,6 @@
         "name": "sides"
       }
     ]
-  },
-  "manpage": {
-    "about": "Write the manual page, in roff",
-    "args": []
   },
   "proof": {
     "about": "Lean proofs on their own: `export`, `check`, `inspect`",

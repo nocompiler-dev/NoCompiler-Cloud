@@ -17,7 +17,7 @@ def test_all_public_verification_commands_and_arguments_accounted_for():
         if (
             node.get("hidden")
             or not node["args"]
-            or key.split(" ")[0] in ("analyze", "compile", "completions", "manpage")
+            or key.split(" ")[0] in ("analyze", "compile")
             or key == "proof bind"
         ):
             continue

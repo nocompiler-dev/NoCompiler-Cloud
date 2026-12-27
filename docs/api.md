@@ -60,9 +60,9 @@ A checker verdict alone cannot establish a Lean theorem. The ZIP includes the re
 and generated Lean, JSON and text files when available. Treat output as untrusted
 data. Do not execute downloaded files automatically.
 
-## Extended verification commands (unreleased)
+## Extended verification commands (0.2.0)
 
-These commands need the updated service and client. The published 0.1.0 client
+These commands need the updated service and client. The 0.1.0 client
 uses the two-file request above. Cloud always enables kernel-only mode.
 
 ```bash
@@ -93,8 +93,8 @@ CLI's stdout, stderr and exit code. The client prints the job ID on stderr.
 
 ### Limits and trust
 
-- The service excludes hidden commands and options, analyze, compile, completions,
-  manpage and proof bind. Binding requires an independently trusted compiled proof directory.
+- The service excludes hidden commands and options, analyze, compile,
+  and proof bind. Binding requires an independently trusted compiled proof directory.
 - The image controls `--lean-dir` and `--module-root`. Preinstalled modules for
   `--certificate`, `--region-proof` and `--hand-witnesses`, verifier-owned
   `--expect` files and local replay directories for `--recheck` are unavailable.

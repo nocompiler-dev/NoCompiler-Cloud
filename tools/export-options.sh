@@ -3,7 +3,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source_repo=${1:-../NoCompiler}
-revision=${NOCOMPILER_REV:-d43694026981f5da540c4495e993af018c3e44ad}
+revision=${NOCOMPILER_REV:-fa6796d2de1b2d9cd02e0ecc641f7f0d3c8bd812}
 tmp=$(mktemp -d)
 trap 'rm -rf "$tmp"' EXIT
 git -C "$source_repo" archive "$revision" | tar -x -C "$tmp"
