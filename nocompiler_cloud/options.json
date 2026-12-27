@@ -1,0 +1,6331 @@
+{
+  "": {
+    "about": "Check and prove memory safety and equivalence of machine code, and analyze binaries",
+    "args": []
+  },
+  "analyze": {
+    "about": "Inspect, disassemble, decompile, and compare binaries",
+    "args": []
+  },
+  "analyze archive": {
+    "about": "List the members of an `ar` archive",
+    "args": [
+      {
+        "help": "The binary to analyze",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Load a headerless image at this base address",
+        "metavar": "BASE",
+        "name": "base"
+      },
+      {
+        "help": "Architecture for a headerless image",
+        "metavar": "ARCH",
+        "name": "arch"
+      },
+      {
+        "action": "store_true",
+        "help": "Skip the heuristic prologue scan, leaving only evidence-led discovery",
+        "max": 0,
+        "metavar": "NO_SCAN",
+        "min": 0,
+        "name": "no-scan"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      },
+      {
+        "action": "store_true",
+        "help": "Also list the symbols each member defines",
+        "max": 0,
+        "metavar": "SYMBOLS",
+        "min": 0,
+        "name": "symbols"
+      }
+    ]
+  },
+  "analyze batch": {
+    "about": "Run several commands over one file and print one document",
+    "args": [
+      {
+        "help": "The binary to analyze",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Load a headerless image at this base address",
+        "metavar": "BASE",
+        "name": "base"
+      },
+      {
+        "help": "Architecture for a headerless image",
+        "metavar": "ARCH",
+        "name": "arch"
+      },
+      {
+        "action": "store_true",
+        "help": "Skip the heuristic prologue scan, leaving only evidence-led discovery",
+        "max": 0,
+        "metavar": "NO_SCAN",
+        "min": 0,
+        "name": "no-scan"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      },
+      {
+        "help": "A file of commands, one per line; `-` reads standard input",
+        "metavar": "SCRIPT",
+        "name": "script",
+        "short": "s"
+      },
+      {
+        "action": "append",
+        "help": "A command to run, repeatable",
+        "metavar": "COMMAND",
+        "name": "command",
+        "short": "c"
+      }
+    ]
+  },
+  "analyze bun": {
+    "about": "List the modules embedded in a Bun standalone executable",
+    "args": [
+      {
+        "help": "The binary to analyze",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Load a headerless image at this base address",
+        "metavar": "BASE",
+        "name": "base"
+      },
+      {
+        "help": "Architecture for a headerless image",
+        "metavar": "ARCH",
+        "name": "arch"
+      },
+      {
+        "action": "store_true",
+        "help": "Skip the heuristic prologue scan, leaving only evidence-led discovery",
+        "max": 0,
+        "metavar": "NO_SCAN",
+        "min": 0,
+        "name": "no-scan"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      },
+      {
+        "help": "Write this module's bytes to standard output",
+        "metavar": "MODULE",
+        "name": "extract"
+      },
+      {
+        "help": "Which graph, when the file has more than one. 0 is the last, which is the one Bun reads",
+        "metavar": "N",
+        "name": "which"
+      }
+    ]
+  },
+  "analyze classes": {
+    "about": "Recover C++ classes, their hierarchy and their member functions",
+    "args": [
+      {
+        "help": "The binary to analyze",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Load a headerless image at this base address",
+        "metavar": "BASE",
+        "name": "base"
+      },
+      {
+        "help": "Architecture for a headerless image",
+        "metavar": "ARCH",
+        "name": "arch"
+      },
+      {
+        "action": "store_true",
+        "help": "Skip the heuristic prologue scan, leaving only evidence-led discovery",
+        "max": 0,
+        "metavar": "NO_SCAN",
+        "min": 0,
+        "name": "no-scan"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      },
+      {
+        "action": "store_true",
+        "help": "Also list member functions and what each one touches through `this`. This lifts every member function, which on a real C++ library takes tens of seconds",
+        "max": 0,
+        "metavar": "MEMBERS",
+        "min": 0,
+        "name": "members"
+      }
+    ]
+  },
+  "analyze decompile": {
+    "about": "Decompile a function to pseudo-C",
+    "args": [
+      {
+        "help": "The binary to analyze",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Load a headerless image at this base address",
+        "metavar": "BASE",
+        "name": "base"
+      },
+      {
+        "help": "Architecture for a headerless image",
+        "metavar": "ARCH",
+        "name": "arch"
+      },
+      {
+        "action": "store_true",
+        "help": "Skip the heuristic prologue scan, leaving only evidence-led discovery",
+        "max": 0,
+        "metavar": "NO_SCAN",
+        "min": 0,
+        "name": "no-scan"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      },
+      {
+        "help": "Address, symbol, or `all`",
+        "metavar": "TARGET",
+        "name": "target",
+        "positional": true,
+        "required": true
+      }
+    ]
+  },
+  "analyze diff": {
+    "about": "Compare two builds and say which functions changed",
+    "args": [
+      {
+        "help": "The binary to analyze",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Load a headerless image at this base address",
+        "metavar": "BASE",
+        "name": "base"
+      },
+      {
+        "help": "Architecture for a headerless image",
+        "metavar": "ARCH",
+        "name": "arch"
+      },
+      {
+        "action": "store_true",
+        "help": "Skip the heuristic prologue scan, leaving only evidence-led discovery",
+        "max": 0,
+        "metavar": "NO_SCAN",
+        "min": 0,
+        "name": "no-scan"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      },
+      {
+        "help": "The other build to compare against",
+        "metavar": "OTHER",
+        "name": "other",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Also list the pairs that did not change",
+        "max": 0,
+        "metavar": "ALL",
+        "min": 0,
+        "name": "all"
+      }
+    ]
+  },
+  "analyze disasm": {
+    "about": "Disassemble a function, a range, or everything",
+    "aliases": [
+      "disas"
+    ],
+    "args": [
+      {
+        "help": "The binary to analyze",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Load a headerless image at this base address",
+        "metavar": "BASE",
+        "name": "base"
+      },
+      {
+        "help": "Architecture for a headerless image",
+        "metavar": "ARCH",
+        "name": "arch"
+      },
+      {
+        "action": "store_true",
+        "help": "Skip the heuristic prologue scan, leaving only evidence-led discovery",
+        "max": 0,
+        "metavar": "NO_SCAN",
+        "min": 0,
+        "name": "no-scan"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      },
+      {
+        "help": "A symbol name, an address, or `all`. Defaults to every function",
+        "metavar": "TARGET",
+        "name": "target",
+        "positional": true
+      },
+      {
+        "action": "store_true",
+        "help": "Show the raw encoding beside each instruction",
+        "max": 0,
+        "metavar": "BYTES",
+        "min": 0,
+        "name": "bytes"
+      }
+    ]
+  },
+  "analyze emulate": {
+    "about": "Run a function in the interpreter",
+    "args": [
+      {
+        "help": "The binary to analyze",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Load a headerless image at this base address",
+        "metavar": "BASE",
+        "name": "base"
+      },
+      {
+        "help": "Architecture for a headerless image",
+        "metavar": "ARCH",
+        "name": "arch"
+      },
+      {
+        "action": "store_true",
+        "help": "Skip the heuristic prologue scan, leaving only evidence-led discovery",
+        "max": 0,
+        "metavar": "NO_SCAN",
+        "min": 0,
+        "name": "no-scan"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      },
+      {
+        "help": "Address or symbol of the function to run",
+        "metavar": "TARGET",
+        "name": "target",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "append",
+        "help": "Integer arguments, in the calling convention's order",
+        "max": 18446744073709551615,
+        "metavar": "ARGS",
+        "min": 1,
+        "name": "args",
+        "positional": true
+      },
+      {
+        "help": "How deep to follow calls",
+        "metavar": "DEPTH",
+        "name": "depth"
+      },
+      {
+        "help": "How many IR operations to allow",
+        "metavar": "STEPS",
+        "name": "steps"
+      }
+    ]
+  },
+  "analyze exports": {
+    "about": "Symbols offered to others",
+    "args": [
+      {
+        "help": "The binary to analyze",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Load a headerless image at this base address",
+        "metavar": "BASE",
+        "name": "base"
+      },
+      {
+        "help": "Architecture for a headerless image",
+        "metavar": "ARCH",
+        "name": "arch"
+      },
+      {
+        "action": "store_true",
+        "help": "Skip the heuristic prologue scan, leaving only evidence-led discovery",
+        "max": 0,
+        "metavar": "NO_SCAN",
+        "min": 0,
+        "name": "no-scan"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      }
+    ]
+  },
+  "analyze funcs": {
+    "about": "Recovered functions, with the evidence for each",
+    "args": [
+      {
+        "help": "The binary to analyze",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Load a headerless image at this base address",
+        "metavar": "BASE",
+        "name": "base"
+      },
+      {
+        "help": "Architecture for a headerless image",
+        "metavar": "ARCH",
+        "name": "arch"
+      },
+      {
+        "action": "store_true",
+        "help": "Skip the heuristic prologue scan, leaving only evidence-led discovery",
+        "max": 0,
+        "metavar": "NO_SCAN",
+        "min": 0,
+        "name": "no-scan"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      }
+    ]
+  },
+  "analyze imports": {
+    "about": "Symbols needed from elsewhere",
+    "args": [
+      {
+        "help": "The binary to analyze",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Load a headerless image at this base address",
+        "metavar": "BASE",
+        "name": "base"
+      },
+      {
+        "help": "Architecture for a headerless image",
+        "metavar": "ARCH",
+        "name": "arch"
+      },
+      {
+        "action": "store_true",
+        "help": "Skip the heuristic prologue scan, leaving only evidence-led discovery",
+        "max": 0,
+        "metavar": "NO_SCAN",
+        "min": 0,
+        "name": "no-scan"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      }
+    ]
+  },
+  "analyze info": {
+    "about": "Container, architecture, entry point, and what the loader noticed",
+    "args": [
+      {
+        "help": "The binary to analyze",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Load a headerless image at this base address",
+        "metavar": "BASE",
+        "name": "base"
+      },
+      {
+        "help": "Architecture for a headerless image",
+        "metavar": "ARCH",
+        "name": "arch"
+      },
+      {
+        "action": "store_true",
+        "help": "Skip the heuristic prologue scan, leaving only evidence-led discovery",
+        "max": 0,
+        "metavar": "NO_SCAN",
+        "min": 0,
+        "name": "no-scan"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      }
+    ]
+  },
+  "analyze notes": {
+    "about": "Read and write the annotation log (names, comments, types)",
+    "args": [
+      {
+        "help": "The binary to analyze",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Load a headerless image at this base address",
+        "metavar": "BASE",
+        "name": "base"
+      },
+      {
+        "help": "Architecture for a headerless image",
+        "metavar": "ARCH",
+        "name": "arch"
+      },
+      {
+        "action": "store_true",
+        "help": "Skip the heuristic prologue scan, leaving only evidence-led discovery",
+        "max": 0,
+        "metavar": "NO_SCAN",
+        "min": 0,
+        "name": "no-scan"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      }
+    ]
+  },
+  "analyze notes comment": {
+    "about": "Attach a comment",
+    "args": [
+      {
+        "help": "Address or symbol",
+        "metavar": "TARGET",
+        "name": "target",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "The text. Omit to clear it",
+        "metavar": "VALUE",
+        "name": "value",
+        "positional": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      }
+    ]
+  },
+  "analyze notes list": {
+    "about": "Show everything the log says about this binary",
+    "args": [
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      }
+    ]
+  },
+  "analyze notes name": {
+    "about": "Name a function or an address",
+    "args": [
+      {
+        "help": "Address or symbol",
+        "metavar": "TARGET",
+        "name": "target",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "The name. Omit to clear it",
+        "metavar": "VALUE",
+        "name": "value",
+        "positional": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      }
+    ]
+  },
+  "analyze notes redo": {
+    "about": "Put back the most recently undone assertion",
+    "args": [
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      }
+    ]
+  },
+  "analyze notes type": {
+    "about": "Record a type or prototype",
+    "args": [
+      {
+        "help": "Address or symbol",
+        "metavar": "TARGET",
+        "name": "target",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "The type, as source text. Omit to clear it",
+        "metavar": "VALUE",
+        "name": "value",
+        "positional": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      }
+    ]
+  },
+  "analyze notes undo": {
+    "about": "Take back the most recent assertion",
+    "args": [
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      }
+    ]
+  },
+  "analyze overlay": {
+    "about": "Report an overlay, section entropy, and what they suggest",
+    "args": [
+      {
+        "help": "The binary to analyze",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Load a headerless image at this base address",
+        "metavar": "BASE",
+        "name": "base"
+      },
+      {
+        "help": "Architecture for a headerless image",
+        "metavar": "ARCH",
+        "name": "arch"
+      },
+      {
+        "action": "store_true",
+        "help": "Skip the heuristic prologue scan, leaving only evidence-led discovery",
+        "max": 0,
+        "metavar": "NO_SCAN",
+        "min": 0,
+        "name": "no-scan"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      }
+    ]
+  },
+  "analyze patch": {
+    "about": "Record, preview and apply byte patches",
+    "args": [
+      {
+        "help": "The binary to analyze",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Load a headerless image at this base address",
+        "metavar": "BASE",
+        "name": "base"
+      },
+      {
+        "help": "Architecture for a headerless image",
+        "metavar": "ARCH",
+        "name": "arch"
+      },
+      {
+        "action": "store_true",
+        "help": "Skip the heuristic prologue scan, leaving only evidence-led discovery",
+        "max": 0,
+        "metavar": "NO_SCAN",
+        "min": 0,
+        "name": "no-scan"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      }
+    ]
+  },
+  "analyze patch apply": {
+    "about": "Write the patched binary",
+    "args": [
+      {
+        "help": "The patch set",
+        "metavar": "SET",
+        "name": "set",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "Where to write. Defaults to refusing unless `--in-place`",
+        "metavar": "OUT",
+        "name": "out",
+        "short": "o"
+      },
+      {
+        "action": "store_true",
+        "help": "Overwrite the binary itself",
+        "max": 0,
+        "metavar": "IN_PLACE",
+        "min": 0,
+        "name": "in-place"
+      },
+      {
+        "action": "store_true",
+        "help": "Write even where an edit matched on its address alone",
+        "max": 0,
+        "metavar": "ALLOW_ADDRESS_ONLY",
+        "min": 0,
+        "name": "allow-address-only"
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      }
+    ]
+  },
+  "analyze patch invert": {
+    "about": "Write the set that undoes this one, without applying anything",
+    "args": [
+      {
+        "help": "The patch set",
+        "metavar": "SET",
+        "name": "set",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "Where to write it",
+        "metavar": "OUT",
+        "name": "out",
+        "required": true,
+        "short": "o"
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      }
+    ]
+  },
+  "analyze patch merge": {
+    "about": "Combine several sets into one",
+    "args": [
+      {
+        "action": "append",
+        "help": "The sets, in the order they apply",
+        "max": 18446744073709551615,
+        "metavar": "SETS",
+        "min": 1,
+        "name": "sets",
+        "positional": true
+      },
+      {
+        "help": "Where to write the result",
+        "metavar": "OUT",
+        "name": "out",
+        "required": true,
+        "short": "o"
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      }
+    ]
+  },
+  "analyze patch preview": {
+    "about": "Say where it would land and what it would overwrite",
+    "args": [
+      {
+        "help": "The patch set",
+        "metavar": "SET",
+        "name": "set",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      }
+    ]
+  },
+  "analyze patch record": {
+    "about": "Capture an edit from the binary as it is now",
+    "args": [
+      {
+        "help": "Address or symbol to write at",
+        "metavar": "TARGET",
+        "name": "target",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "The bytes to write, in hex",
+        "metavar": "BYTES",
+        "name": "bytes"
+      },
+      {
+        "help": "The instructions to write, assembled at the target address",
+        "metavar": "ASM",
+        "name": "asm"
+      },
+      {
+        "help": "Pad the edit to this many bytes with no-ops",
+        "metavar": "N",
+        "name": "pad-to"
+      },
+      {
+        "help": "Why",
+        "metavar": "NOTE",
+        "name": "note"
+      },
+      {
+        "help": "The patch set to add to, created when it does not exist",
+        "metavar": "OUT",
+        "name": "out",
+        "required": true,
+        "short": "o"
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      }
+    ]
+  },
+  "analyze patch revert": {
+    "about": "Write the binary with the patch set taken back out",
+    "args": [
+      {
+        "help": "The patch set that was applied",
+        "metavar": "SET",
+        "name": "set",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "Where to write",
+        "metavar": "OUT",
+        "name": "out",
+        "short": "o"
+      },
+      {
+        "action": "store_true",
+        "help": "Overwrite the binary itself",
+        "max": 0,
+        "metavar": "IN_PLACE",
+        "min": 0,
+        "name": "in-place"
+      },
+      {
+        "action": "store_true",
+        "help": "Refuse where an edit matched on its address alone",
+        "max": 0,
+        "metavar": "ANCHORED_ONLY",
+        "min": 0,
+        "name": "anchored-only"
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      }
+    ]
+  },
+  "analyze patch show": {
+    "about": "List what a patch set says, without opening the binary",
+    "args": [
+      {
+        "help": "The patch set",
+        "metavar": "SET",
+        "name": "set",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      }
+    ]
+  },
+  "analyze project": {
+    "about": "Save and reopen an analysis session",
+    "args": []
+  },
+  "analyze project add": {
+    "about": "Attach a signature library, a patch set, or a log",
+    "args": [
+      {
+        "help": "The project",
+        "metavar": "PROJECT",
+        "name": "project",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "append",
+        "help": "A signature library. Repeatable",
+        "metavar": "SIGNATURES",
+        "name": "signatures"
+      },
+      {
+        "action": "append",
+        "help": "A patch set. Repeatable",
+        "metavar": "PATCHES",
+        "name": "patch"
+      },
+      {
+        "help": "The annotation log",
+        "metavar": "LOG",
+        "name": "log"
+      }
+    ]
+  },
+  "analyze project import": {
+    "about": "Copy an existing project and task history into the global directory",
+    "args": [
+      {
+        "help": "Existing project file",
+        "metavar": "PROJECT",
+        "name": "project",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "Global project name",
+        "metavar": "NAME",
+        "name": "name",
+        "required": true
+      },
+      {
+        "help": "Base for legacy relative file references (default: manifest directory)",
+        "metavar": "BASE_DIR",
+        "name": "base-dir"
+      }
+    ]
+  },
+  "analyze project list": {
+    "about": "List all globally registered projects and their live task state",
+    "args": [
+      {
+        "action": "store_true",
+        "help": "Emit versioned JSON",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      }
+    ]
+  },
+  "analyze project new": {
+    "about": "Record what it takes to reopen this session",
+    "args": [
+      {
+        "help": "The binary",
+        "metavar": "BINARY",
+        "name": "binary",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "Explicit local file; omitted projects go into the global directory",
+        "metavar": "OUT",
+        "name": "out",
+        "short": "o"
+      },
+      {
+        "help": "Global name (defaults to the binary filename)",
+        "metavar": "NAME",
+        "name": "name"
+      },
+      {
+        "action": "append",
+        "help": "An analysis option, as `key=value`. Repeatable",
+        "metavar": "SETTINGS",
+        "name": "set"
+      },
+      {
+        "help": "The annotation log. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "LOG",
+        "name": "log"
+      }
+    ]
+  },
+  "analyze project record": {
+    "about": "Write or read findings, notes and reports using the revisioned content store",
+    "args": [
+      {
+        "metavar": "PROJECT",
+        "name": "project",
+        "positional": true,
+        "required": true
+      },
+      {
+        "choices": [
+          "finding",
+          "note",
+          "report"
+        ],
+        "metavar": "KIND",
+        "name": "kind",
+        "positional": true,
+        "required": true
+      }
+    ]
+  },
+  "analyze project record add": {
+    "about": "Add a task, optionally from a full Draft JSON file",
+    "args": [
+      {
+        "help": "Concrete outcome. Required unless --input is supplied",
+        "metavar": "TITLE",
+        "name": "title",
+        "positional": true
+      },
+      {
+        "help": "Full task content as JSON (see docs/toolkit/README.md)",
+        "metavar": "INPUT",
+        "name": "input"
+      },
+      {
+        "help": "Responsible person or agent",
+        "metavar": "OWNER",
+        "name": "owner"
+      },
+      {
+        "help": "Concrete next action",
+        "metavar": "NEXT",
+        "name": "next"
+      },
+      {
+        "help": "Context and acceptance criteria",
+        "metavar": "DESCRIPTION",
+        "name": "description"
+      },
+      {
+        "action": "append",
+        "help": "Supporting paths, addresses, commands or URLs; repeatable",
+        "metavar": "EVIDENCE",
+        "name": "evidence"
+      },
+      {
+        "action": "append",
+        "help": "Prerequisite task id; repeatable",
+        "metavar": "DEPENDS_ON",
+        "name": "depends-on"
+      },
+      {
+        "choices": [
+          "high",
+          "normal",
+          "low"
+        ],
+        "help": "high, normal or low",
+        "metavar": "PRIORITY",
+        "name": "priority"
+      },
+      {
+        "help": "Writer, recorded in the task history",
+        "metavar": "AUTHOR",
+        "name": "author"
+      }
+    ]
+  },
+  "analyze project record list": {
+    "about": "Show tasks, readiness, blockers and review requests",
+    "args": [
+      {
+        "action": "store_true",
+        "help": "Emit the versioned task snapshot",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      }
+    ]
+  },
+  "analyze project record update": {
+    "about": "Replace content, refusing an update based on a stale revision",
+    "args": [
+      {
+        "help": "Task id from list",
+        "metavar": "ID",
+        "name": "id",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "Revision from the last read",
+        "metavar": "REVISION",
+        "name": "revision",
+        "required": true
+      },
+      {
+        "help": "Full task content as JSON",
+        "metavar": "INPUT",
+        "name": "input",
+        "required": true
+      },
+      {
+        "help": "Writer, recorded in the task history",
+        "metavar": "AUTHOR",
+        "name": "author"
+      }
+    ]
+  },
+  "analyze project relocate": {
+    "about": "Update the path of a moved binary, refusing different content",
+    "args": [
+      {
+        "help": "Global name or project file",
+        "metavar": "PROJECT",
+        "name": "project",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "New binary path",
+        "metavar": "BINARY",
+        "name": "binary",
+        "positional": true,
+        "required": true
+      }
+    ]
+  },
+  "analyze project show": {
+    "about": "Print a project file",
+    "args": [
+      {
+        "help": "The project",
+        "metavar": "PROJECT",
+        "name": "project",
+        "positional": true,
+        "required": true
+      }
+    ]
+  },
+  "analyze project task": {
+    "about": "Manage durable tasks shared by people and agents",
+    "args": [
+      {
+        "help": "Global project name or project file",
+        "metavar": "PROJECT",
+        "name": "project",
+        "positional": true,
+        "required": true
+      }
+    ]
+  },
+  "analyze project task add": {
+    "about": "Add a task, optionally from a full Draft JSON file",
+    "args": [
+      {
+        "help": "Concrete outcome. Required unless --input is supplied",
+        "metavar": "TITLE",
+        "name": "title",
+        "positional": true
+      },
+      {
+        "help": "Full task content as JSON (see docs/toolkit/README.md)",
+        "metavar": "INPUT",
+        "name": "input"
+      },
+      {
+        "help": "Responsible person or agent",
+        "metavar": "OWNER",
+        "name": "owner"
+      },
+      {
+        "help": "Concrete next action",
+        "metavar": "NEXT",
+        "name": "next"
+      },
+      {
+        "help": "Context and acceptance criteria",
+        "metavar": "DESCRIPTION",
+        "name": "description"
+      },
+      {
+        "action": "append",
+        "help": "Supporting paths, addresses, commands or URLs; repeatable",
+        "metavar": "EVIDENCE",
+        "name": "evidence"
+      },
+      {
+        "action": "append",
+        "help": "Prerequisite task id; repeatable",
+        "metavar": "DEPENDS_ON",
+        "name": "depends-on"
+      },
+      {
+        "choices": [
+          "high",
+          "normal",
+          "low"
+        ],
+        "help": "high, normal or low",
+        "metavar": "PRIORITY",
+        "name": "priority"
+      },
+      {
+        "help": "Writer, recorded in the task history",
+        "metavar": "AUTHOR",
+        "name": "author"
+      }
+    ]
+  },
+  "analyze project task list": {
+    "about": "Show tasks, readiness, blockers and review requests",
+    "args": [
+      {
+        "action": "store_true",
+        "help": "Emit the versioned task snapshot",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      }
+    ]
+  },
+  "analyze project task update": {
+    "about": "Replace content, refusing an update based on a stale revision",
+    "args": [
+      {
+        "help": "Task id from list",
+        "metavar": "ID",
+        "name": "id",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "Revision from the last read",
+        "metavar": "REVISION",
+        "name": "revision",
+        "required": true
+      },
+      {
+        "help": "Full task content as JSON",
+        "metavar": "INPUT",
+        "name": "input",
+        "required": true
+      },
+      {
+        "help": "Writer, recorded in the task history",
+        "metavar": "AUTHOR",
+        "name": "author"
+      }
+    ]
+  },
+  "analyze project verify": {
+    "about": "Say whether a binary is the one the project was made for",
+    "args": [
+      {
+        "help": "The project",
+        "metavar": "PROJECT",
+        "name": "project",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "The binary. Defaults to the path the project records",
+        "metavar": "BINARY",
+        "name": "binary"
+      }
+    ]
+  },
+  "analyze query": {
+    "about": "Ask a question about the program",
+    "args": [
+      {
+        "help": "The binary to analyze",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Load a headerless image at this base address",
+        "metavar": "BASE",
+        "name": "base"
+      },
+      {
+        "help": "Architecture for a headerless image",
+        "metavar": "ARCH",
+        "name": "arch"
+      },
+      {
+        "action": "store_true",
+        "help": "Skip the heuristic prologue scan, leaving only evidence-led discovery",
+        "max": 0,
+        "metavar": "NO_SCAN",
+        "min": 0,
+        "name": "no-scan"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      },
+      {
+        "action": "append",
+        "help": "The query",
+        "max": 18446744073709551615,
+        "metavar": "QUERY",
+        "min": 1,
+        "name": "query",
+        "positional": true
+      }
+    ]
+  },
+  "analyze repl": {
+    "about": "Open an interactive session",
+    "args": [
+      {
+        "help": "The binary to analyze",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Load a headerless image at this base address",
+        "metavar": "BASE",
+        "name": "base"
+      },
+      {
+        "help": "Architecture for a headerless image",
+        "metavar": "ARCH",
+        "name": "arch"
+      },
+      {
+        "action": "store_true",
+        "help": "Skip the heuristic prologue scan, leaving only evidence-led discovery",
+        "max": 0,
+        "metavar": "NO_SCAN",
+        "min": 0,
+        "name": "no-scan"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      }
+    ]
+  },
+  "analyze sections": {
+    "about": "Sections and their mapping",
+    "args": [
+      {
+        "help": "The binary to analyze",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Load a headerless image at this base address",
+        "metavar": "BASE",
+        "name": "base"
+      },
+      {
+        "help": "Architecture for a headerless image",
+        "metavar": "ARCH",
+        "name": "arch"
+      },
+      {
+        "action": "store_true",
+        "help": "Skip the heuristic prologue scan, leaving only evidence-led discovery",
+        "max": 0,
+        "metavar": "NO_SCAN",
+        "min": 0,
+        "name": "no-scan"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      }
+    ]
+  },
+  "analyze shapes": {
+    "about": "Report what the pointers a function takes appear to point at",
+    "args": [
+      {
+        "help": "The binary to analyze",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Load a headerless image at this base address",
+        "metavar": "BASE",
+        "name": "base"
+      },
+      {
+        "help": "Architecture for a headerless image",
+        "metavar": "ARCH",
+        "name": "arch"
+      },
+      {
+        "action": "store_true",
+        "help": "Skip the heuristic prologue scan, leaving only evidence-led discovery",
+        "max": 0,
+        "metavar": "NO_SCAN",
+        "min": 0,
+        "name": "no-scan"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      },
+      {
+        "help": "Address, symbol, or `all`",
+        "metavar": "TARGET",
+        "name": "target",
+        "positional": true,
+        "required": true
+      }
+    ]
+  },
+  "analyze sig": {
+    "about": "Build and apply function signatures",
+    "args": [
+      {
+        "help": "The binary to analyze",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Load a headerless image at this base address",
+        "metavar": "BASE",
+        "name": "base"
+      },
+      {
+        "help": "Architecture for a headerless image",
+        "metavar": "ARCH",
+        "name": "arch"
+      },
+      {
+        "action": "store_true",
+        "help": "Skip the heuristic prologue scan, leaving only evidence-led discovery",
+        "max": 0,
+        "metavar": "NO_SCAN",
+        "min": 0,
+        "name": "no-scan"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      }
+    ]
+  },
+  "analyze sig apply": {
+    "about": "Name what a signature library recognizes",
+    "args": [
+      {
+        "help": "The signature file",
+        "metavar": "LIBRARY",
+        "name": "library",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      }
+    ]
+  },
+  "analyze sig create": {
+    "about": "Write a signature for every named function",
+    "args": [
+      {
+        "help": "Where to write them; standard output when absent",
+        "metavar": "OUT",
+        "name": "out",
+        "short": "o"
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      }
+    ]
+  },
+  "analyze stats": {
+    "about": "Counts: functions, blocks, instructions, references, strings",
+    "args": [
+      {
+        "help": "The binary to analyze",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Load a headerless image at this base address",
+        "metavar": "BASE",
+        "name": "base"
+      },
+      {
+        "help": "Architecture for a headerless image",
+        "metavar": "ARCH",
+        "name": "arch"
+      },
+      {
+        "action": "store_true",
+        "help": "Skip the heuristic prologue scan, leaving only evidence-led discovery",
+        "max": 0,
+        "metavar": "NO_SCAN",
+        "min": 0,
+        "name": "no-scan"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      }
+    ]
+  },
+  "analyze strings": {
+    "about": "Strings found in the image",
+    "args": [
+      {
+        "help": "The binary to analyze",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Load a headerless image at this base address",
+        "metavar": "BASE",
+        "name": "base"
+      },
+      {
+        "help": "Architecture for a headerless image",
+        "metavar": "ARCH",
+        "name": "arch"
+      },
+      {
+        "action": "store_true",
+        "help": "Skip the heuristic prologue scan, leaving only evidence-led discovery",
+        "max": 0,
+        "metavar": "NO_SCAN",
+        "min": 0,
+        "name": "no-scan"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      },
+      {
+        "help": "Shortest run to report",
+        "metavar": "MIN",
+        "name": "min"
+      },
+      {
+        "action": "store_true",
+        "help": "Also scan executable memory, which is noisy",
+        "max": 0,
+        "metavar": "IN_CODE",
+        "min": 0,
+        "name": "in-code"
+      }
+    ]
+  },
+  "analyze symbols": {
+    "about": "Symbols the container names",
+    "args": [
+      {
+        "help": "The binary to analyze",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Load a headerless image at this base address",
+        "metavar": "BASE",
+        "name": "base"
+      },
+      {
+        "help": "Architecture for a headerless image",
+        "metavar": "ARCH",
+        "name": "arch"
+      },
+      {
+        "action": "store_true",
+        "help": "Skip the heuristic prologue scan, leaving only evidence-led discovery",
+        "max": 0,
+        "metavar": "NO_SCAN",
+        "min": 0,
+        "name": "no-scan"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      },
+      {
+        "help": "Only symbols whose name (raw or demangled) contains this, ignoring case. The list stops at 500 unless `--limit N` says otherwise (0: all); a cut list says how many were left out",
+        "metavar": "SUBSTR",
+        "name": "filter"
+      }
+    ]
+  },
+  "analyze vtables": {
+    "about": "List virtual tables and the classes they belong to",
+    "args": [
+      {
+        "help": "The binary to analyze",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Load a headerless image at this base address",
+        "metavar": "BASE",
+        "name": "base"
+      },
+      {
+        "help": "Architecture for a headerless image",
+        "metavar": "ARCH",
+        "name": "arch"
+      },
+      {
+        "action": "store_true",
+        "help": "Skip the heuristic prologue scan, leaving only evidence-led discovery",
+        "max": 0,
+        "metavar": "NO_SCAN",
+        "min": 0,
+        "name": "no-scan"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      }
+    ]
+  },
+  "analyze xrefs": {
+    "about": "References to or from an address",
+    "args": [
+      {
+        "help": "The binary to analyze",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Emit JSON instead of text",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      },
+      {
+        "help": "Threads for analysis. 0 or unset uses one per core",
+        "metavar": "THREADS",
+        "name": "threads"
+      },
+      {
+        "help": "Load a headerless image at this base address",
+        "metavar": "BASE",
+        "name": "base"
+      },
+      {
+        "help": "Architecture for a headerless image",
+        "metavar": "ARCH",
+        "name": "arch"
+      },
+      {
+        "action": "store_true",
+        "help": "Skip the heuristic prologue scan, leaving only evidence-led discovery",
+        "max": 0,
+        "metavar": "NO_SCAN",
+        "min": 0,
+        "name": "no-scan"
+      },
+      {
+        "help": "Annotation log to use. Defaults to the binary's path plus `.nocompiler`",
+        "metavar": "DB",
+        "name": "db"
+      },
+      {
+        "choices": [
+          "auto",
+          "always",
+          "never"
+        ],
+        "help": "When to colour the output. Piped output is never coloured under `auto`",
+        "metavar": "WHEN",
+        "name": "color"
+      },
+      {
+        "action": "store_true",
+        "help": "Do not page, even when a terminal is reading",
+        "max": 0,
+        "metavar": "NO_PAGER",
+        "min": 0,
+        "name": "no-pager"
+      },
+      {
+        "help": "Time budget for disasm/decompile after analysis, checked between functions or chunks",
+        "metavar": "SECONDS",
+        "name": "budget"
+      },
+      {
+        "help": "Stop after this many items and report what was finished",
+        "metavar": "N",
+        "name": "limit"
+      },
+      {
+        "action": "store_true",
+        "help": "Show progress on stderr. Off when stderr is not a terminal",
+        "max": 0,
+        "metavar": "PROGRESS",
+        "min": 0,
+        "name": "progress"
+      },
+      {
+        "help": "The address or symbol to ask about",
+        "metavar": "TARGET",
+        "name": "target",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Show what it points at rather than what points at it",
+        "max": 0,
+        "metavar": "FROM",
+        "min": 0,
+        "name": "from"
+      }
+    ]
+  },
+  "archive-check": {
+    "about": "Check and optionally apply a byte-exact Thumb archive patch using a firmware verdict",
+    "args": [
+      {
+        "metavar": "BASELINE",
+        "name": "baseline",
+        "positional": true,
+        "required": true
+      },
+      {
+        "metavar": "CANDIDATE",
+        "name": "candidate",
+        "positional": true,
+        "required": true
+      },
+      {
+        "metavar": "FIRMWARE",
+        "name": "firmware",
+        "positional": true,
+        "required": true
+      },
+      {
+        "metavar": "PATCHED_FIRMWARE",
+        "name": "patched_firmware",
+        "positional": true,
+        "required": true
+      },
+      {
+        "metavar": "VERDICT",
+        "name": "verdict",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Write the byte-exact candidate archive before comparing it",
+        "max": 0,
+        "metavar": "WRITE",
+        "min": 0,
+        "name": "write"
+      },
+      {
+        "action": "append",
+        "help": "Omit an explicitly selected region when its bytes cannot be carried into an object",
+        "metavar": "EXCLUDE_START",
+        "name": "exclude-start"
+      },
+      {
+        "action": "store_true",
+        "help": "Re-run the L2 Lean proofs for the receipt's regions before binding the archive",
+        "max": 0,
+        "metavar": "REPLAY_PROOF",
+        "min": 0,
+        "name": "replay-proof"
+      },
+      {
+        "help": "Certificate mapping for the replay, in equiv prove's RANGE=FILE syntax",
+        "metavar": "CERT",
+        "name": "cert"
+      },
+      {
+        "help": "Proved goals for the replay, in equiv prove's RANGE=FILE syntax",
+        "metavar": "LEMMAS",
+        "name": "lemmas"
+      },
+      {
+        "help": "Explicit Thumb observations for the replay, in equiv prove's RANGE=REGS syntax",
+        "metavar": "OUTS",
+        "name": "outs"
+      },
+      {
+        "help": "Emit Lean statements binding the object bytes at arbitrary placements",
+        "metavar": "EMIT_BINDING",
+        "name": "emit-binding"
+      }
+    ]
+  },
+  "compile": {
+    "about": "Build and type-check C, C++ or Rust for RV64, AArch64 or Thumb-2",
+    "args": [
+      {
+        "action": "append",
+        "max": 18446744073709551615,
+        "metavar": "ARGS",
+        "min": 0,
+        "name": "args",
+        "positional": true
+      }
+    ]
+  },
+  "completions": {
+    "about": "Write a completion script for a shell",
+    "args": [
+      {
+        "choices": [
+          "bash",
+          "zsh",
+          "fish"
+        ],
+        "help": "Which shell",
+        "metavar": "SHELL",
+        "name": "shell",
+        "positional": true,
+        "required": true
+      }
+    ]
+  },
+  "equiv": {
+    "about": "Equivalence or refinement at every scope: `check`, `prove`; certificates: `cert`",
+    "args": []
+  },
+  "equiv cert": {
+    "about": "Certificates: infer, explore, replay, explain, convert, refute",
+    "args": []
+  },
+  "equiv cert convert": {
+    "about": "Convert a certificate between the text notation and the Lean `Cert` term",
+    "args": [
+      {
+        "choices": [
+          "text",
+          "lean"
+        ],
+        "help": "The format to write",
+        "metavar": "TO",
+        "name": "to",
+        "required": true
+      },
+      {
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "The architecture whose register names the certificate text uses (riscv64, aarch64, thumb; default riscv64)",
+        "metavar": "TARGET",
+        "name": "target"
+      },
+      {
+        "help": "Label addresses of the left side (JSON object name → address)",
+        "metavar": "L.json",
+        "name": "labels-left"
+      },
+      {
+        "help": "Label addresses of the right side",
+        "metavar": "R.json",
+        "name": "labels-right"
+      }
+    ]
+  },
+  "equiv cert explain": {
+    "about": "Print a Lean certificate line (or a checker message) with its terms in the text notation",
+    "args": [
+      {
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "Register names for riscv64 (default), aarch64 or thumb",
+        "metavar": "TARGET",
+        "name": "target"
+      }
+    ]
+  },
+  "equiv cert explore": {
+    "about": "Explore one side of a `reorder` block (RV64 code only): its paths, the branches decided by SMT, and the pc a looping path revisits; optionally the Lean replay certificate",
+    "args": [
+      {
+        "help": "The certificate (text notation) holding the `reorder` block",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "The architecture of the code (only riscv64: the explorer decodes RV64; others are rejected)",
+        "metavar": "TARGET",
+        "name": "target"
+      },
+      {
+        "help": "Label addresses of the left side (JSON object name → address)",
+        "metavar": "L.json",
+        "name": "labels-left"
+      },
+      {
+        "help": "Label addresses of the right side",
+        "metavar": "R.json",
+        "name": "labels-right"
+      },
+      {
+        "help": "The ELF holding the side's code",
+        "metavar": "ELF",
+        "name": "elf",
+        "required": true
+      },
+      {
+        "choices": [
+          "L",
+          "R"
+        ],
+        "help": "The side to explore",
+        "metavar": "SIDE",
+        "name": "side",
+        "required": true
+      },
+      {
+        "help": "Which reorder block (0-based)",
+        "metavar": "BLOCK",
+        "name": "block"
+      },
+      {
+        "help": "The instruction budget over all paths",
+        "metavar": "BUDGET",
+        "name": "budget"
+      },
+      {
+        "choices": [
+          "values",
+          "replay"
+        ],
+        "help": "Print Lean terms after the exploration (default: diagnostics only)",
+        "metavar": "EMIT",
+        "name": "emit"
+      },
+      {
+        "action": "store_true",
+        "help": "With `--emit replay`: print the packed form (as `cert pack`: shared term table, each data definition expanded by `unpack%`)",
+        "max": 0,
+        "metavar": "PACK",
+        "min": 0,
+        "name": "pack"
+      },
+      {
+        "help": "With `--pack`: `replayCert` is this shared definition instead of its literal",
+        "metavar": "NAME",
+        "name": "cert-def"
+      },
+      {
+        "help": "The module of `--cert-def` (imported)",
+        "metavar": "MODULE",
+        "name": "cert-module"
+      },
+      {
+        "help": "Check the ends at the head of a reorder block of this certificate instead",
+        "metavar": "CERT",
+        "name": "exit-cert"
+      },
+      {
+        "help": "Right-side labels of `--exit-cert`",
+        "metavar": "EXIT_LABELS_RIGHT",
+        "name": "exit-labels-right"
+      },
+      {
+        "choices": [
+          "L",
+          "R"
+        ],
+        "help": "The side of `--exit-cert` whose head is the exit (default: `--side`)",
+        "metavar": "EXIT_SIDE",
+        "name": "exit-side"
+      },
+      {
+        "help": "The reorder block of `--exit-cert` whose head is the exit (default: `--block`)",
+        "metavar": "EXIT_BLOCK",
+        "name": "exit-block"
+      }
+    ]
+  },
+  "equiv cert infer": {
+    "about": "Propose RV64 certificates relating two linked ranges (text notation, best first)",
+    "args": [
+      {
+        "metavar": "FILE:ENTRY:SIZE",
+        "name": "left",
+        "required": true
+      },
+      {
+        "metavar": "FILE:ENTRY:SIZE",
+        "name": "right",
+        "required": true
+      },
+      {
+        "help": "RV64 output registers as a comma-separated list",
+        "metavar": "OUTS",
+        "name": "outs"
+      },
+      {
+        "help": "Unobserved stack bytes below the entry stack pointer",
+        "metavar": "ZONE",
+        "name": "zone"
+      },
+      {
+        "action": "append",
+        "help": "Functions the left side calls, run as part of it (ADDR:SIZE, repeatable)",
+        "metavar": "LEFT_EXTRA",
+        "name": "left-extra"
+      },
+      {
+        "action": "append",
+        "help": "Functions the right side calls (ADDR:SIZE, repeatable)",
+        "metavar": "RIGHT_EXTRA",
+        "name": "right-extra"
+      },
+      {
+        "action": "store_true",
+        "max": 0,
+        "metavar": "ZONE_AUTO",
+        "min": 0,
+        "name": "zone-auto"
+      },
+      {
+        "action": "store_true",
+        "max": 0,
+        "metavar": "NO_BUFFER_FACTS",
+        "min": 0,
+        "name": "no-buffer-facts"
+      },
+      {
+        "help": "The left function's typed export (`nocompiler-typed check --export-json`), FILE.json:FN: entry states are sampled to meet its signature",
+        "metavar": "LEFT_TYPED",
+        "name": "left-typed"
+      },
+      {
+        "help": "The right function's typed export, FILE.json:FN",
+        "metavar": "RIGHT_TYPED",
+        "name": "right-typed"
+      },
+      {
+        "metavar": "RUNS",
+        "name": "runs"
+      },
+      {
+        "metavar": "SEED",
+        "name": "seed"
+      },
+      {
+        "action": "store_true",
+        "help": "Report candidates and any sampled divergence as JSON",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      }
+    ]
+  },
+  "equiv cert pack": {
+    "about": "Rewrite a replay data file in the shared form (`NoCompiler.Rel.Symbolic.TermTable`): terms, paths and row certificates once each, the rows by index",
+    "args": [
+      {
+        "help": "The replay data file (Lean)",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "Write the packed file here (default: stdout)",
+        "metavar": "FILE.lean",
+        "name": "out",
+        "short": "o"
+      },
+      {
+        "help": "`replayCert` is this shared definition instead of its literal",
+        "metavar": "NAME",
+        "name": "cert-def"
+      },
+      {
+        "help": "The module of `--cert-def` (imported)",
+        "metavar": "MODULE",
+        "name": "cert-module"
+      },
+      {
+        "action": "store_true",
+        "help": "Print the counts (term and path uses, distinct ones, bytes) to stderr",
+        "max": 0,
+        "metavar": "STATS",
+        "min": 0,
+        "name": "stats"
+      }
+    ]
+  },
+  "equiv cert queries": {
+    "about": "Print the refutation queries of a table's rows, as Lean's `rowQueries` (plain, then extended); with `--refute`, the `RowCert` list `refute` makes of them",
+    "args": [
+      {
+        "help": "A Lean file with the table (`cert explore --emit replay` output)",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "append",
+        "help": "The table's definitions, concatenated in order: each a `TabN` or a `List (Word × TabN)`",
+        "max": 18446744073709551615,
+        "metavar": "DEF",
+        "min": 1,
+        "name": "def"
+      },
+      {
+        "action": "store_true",
+        "help": "Print the rows' certificates (`List (Option RowCert)`, one per row) instead",
+        "max": 0,
+        "metavar": "REFUTE",
+        "min": 0,
+        "name": "refute"
+      }
+    ]
+  },
+  "equiv cert refute": {
+    "about": "Read `rowQueries` output (`queries`) and print a `RowCert` per row (cutting-plane certificates found by Fourier–Motzkin, for Lean's `certRowsOk`)",
+    "args": [
+      {
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      }
+    ]
+  },
+  "equiv cert relocate": {
+    "about": "Move one side's addresses (and its labels) by a fixed offset: the certificate of the same code linked elsewhere",
+    "args": [
+      {
+        "help": "The certificate (text notation)",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "choices": [
+          "L",
+          "R"
+        ],
+        "help": "The side whose addresses move",
+        "metavar": "SIDE",
+        "name": "side",
+        "required": true
+      },
+      {
+        "help": "The offset (hex, `0x…`; may be negative: `-0x…`)",
+        "metavar": "OFFSET",
+        "name": "by",
+        "required": true
+      },
+      {
+        "help": "The side's labels (JSON object `{label: address}`) to move too",
+        "metavar": "IN.json",
+        "name": "labels"
+      },
+      {
+        "help": "Where the moved labels go",
+        "metavar": "OUT.json",
+        "name": "labels-out"
+      },
+      {
+        "help": "A comment line put first (`# …`)",
+        "metavar": "HEADER",
+        "name": "header"
+      },
+      {
+        "help": "Write the certificate here (default: stdout)",
+        "metavar": "OUT.cert",
+        "name": "out",
+        "short": "o"
+      }
+    ]
+  },
+  "equiv cert replay": {
+    "about": "Generate and verify a relocatable ELF replay bundle in Lean",
+    "args": [
+      {
+        "help": "Final linked ELF. Its bytes are copied into the bundle",
+        "metavar": "ELF",
+        "name": "elf"
+      },
+      {
+        "help": "The plans, in composition order (TOML: `[[plan]]` tables with `name`, `range = \"START:SIZE\"`, and optionally `entry`, `cuts = [\"PC:VISITS\"]`, `fuel`, `seeds`, `choose = [\"PC:BOOL\"]`, `hand_witnesses`, `auto_witnesses`, `arithmetic`, `resolve_loads`, `prune_constants`; a top-level `contract = \"FILE:DECL\"` for two plans)",
+        "metavar": "FILE.toml",
+        "name": "plans"
+      },
+      {
+        "help": "One plan: its executable virtual range in the ELF",
+        "metavar": "START:SIZE",
+        "name": "range"
+      },
+      {
+        "help": "The name of the one plan (`--range`)",
+        "metavar": "NAME",
+        "name": "name"
+      },
+      {
+        "help": "Segment entry PC (defaults to the start of the range)",
+        "metavar": "ENTRY",
+        "name": "entry"
+      },
+      {
+        "action": "append",
+        "help": "Stop at PC on the specified arrival, counted after steps. May be repeated",
+        "metavar": "PC:VISITS",
+        "name": "cut"
+      },
+      {
+        "help": "Maximum number of instructions on each path",
+        "metavar": "FUEL",
+        "name": "fuel"
+      },
+      {
+        "action": "store_true",
+        "help": "Propose pruning Rust-constant branches. Lean must confirm each choice",
+        "max": 0,
+        "metavar": "PRUNE_CONSTANTS",
+        "min": 0,
+        "name": "prune-constants"
+      },
+      {
+        "action": "append",
+        "help": "Propose a particular branch at a PC. Lean must prove the choice under the path",
+        "metavar": "PC:BOOL",
+        "name": "choose"
+      },
+      {
+        "action": "append",
+        "help": "Segment-entry fact in the existing relational term syntax. Soundness is a Lean premise",
+        "metavar": "TERM",
+        "name": "seed"
+      },
+      {
+        "action": "store_true",
+        "help": "Use the existing arithmetic decider for selected local branch checks",
+        "max": 0,
+        "metavar": "ARITHMETIC",
+        "min": 0,
+        "name": "arithmetic"
+      },
+      {
+        "action": "store_true",
+        "help": "Find path-specific branch witnesses via graph lookup and bounded SMT search. Each proposal is checked by Lean's arithmetic decider at the exact tree node",
+        "max": 0,
+        "metavar": "AUTO_WITNESSES",
+        "min": 0,
+        "name": "auto-witnesses"
+      },
+      {
+        "action": "store_true",
+        "help": "Use the existing path-aware load resolver",
+        "max": 0,
+        "metavar": "RESOLVE_LOADS",
+        "min": 0,
+        "name": "resolve-loads"
+      },
+      {
+        "help": "Import an existing HandRefs table and its HandOk proof as MODULE[:NAMESPACE]",
+        "metavar": "MODULE[:NAMESPACE]",
+        "name": "hand-witnesses"
+      },
+      {
+        "help": "New bundle directory, or an existing one with --recheck",
+        "metavar": "OUT",
+        "name": "out",
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Recheck the saved schedule against the saved ELF, without regenerating",
+        "max": 0,
+        "metavar": "RECHECK",
+        "min": 0,
+        "name": "recheck"
+      },
+      {
+        "help": "Lean project with compiled imports (defaults to the NoCompiler project)",
+        "metavar": "LEAN_DIR",
+        "name": "lean-dir"
+      },
+      {
+        "help": "Per-module verification time limit, in seconds",
+        "metavar": "TIMEOUT",
+        "name": "timeout"
+      },
+      {
+        "help": "Per-module Lean memory limit",
+        "metavar": "MEM",
+        "name": "mem"
+      }
+    ]
+  },
+  "equiv check": {
+    "about": "Run the equivalence checkers; reports `checker-accepted`, never a proof",
+    "args": [
+      {
+        "help": "The original: `FILE.s[:FUNCTION]`, `FILE.elf:FUNCTION`, `FILE.elf:START:END`, or a whole `FILE.elf` (a program; with `--function`)",
+        "metavar": "ORIG",
+        "name": "orig",
+        "positional": true,
+        "required": true
+      },
+      {
+        "aliases": [
+          "offset"
+        ],
+        "help": "Byte offset of a relocatable object region within the named function",
+        "metavar": "OBJECT_OFFSET",
+        "name": "object-offset"
+      },
+      {
+        "aliases": [
+          "size"
+        ],
+        "help": "Size of a relocatable object region. Defaults to the rest of the function",
+        "metavar": "OBJECT_SIZE",
+        "name": "object-size"
+      },
+      {
+        "help": "The candidate: `FILE.s[:FUNCTION]` (one per function, comma-separated), or a linked ELF file",
+        "metavar": "CAND",
+        "name": "cand",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "The functions of ORIG.elf the candidate replaces (`F[,G…]`, one candidate per function; `F=G` or `F=0xSTART:0xEND` names the candidate ELF's code)",
+        "metavar": "F[,G…]",
+        "name": "function"
+      },
+      {
+        "choices": [
+          "function",
+          "region",
+          "program",
+          "deployment"
+        ],
+        "help": "What the theorem must cover at least: `function`, `region` (the replacement theorem: the function replaced, the rest unchanged), `program`, or `deployment` (from launch or reset to exit). Default: what the inputs give",
+        "metavar": "SCOPE",
+        "name": "scope"
+      },
+      {
+        "choices": [
+          "equivalence",
+          "refinement"
+        ],
+        "help": "The relation required: `equivalence` (the default where it is defined) or `refinement` (deployment results are refinement)",
+        "metavar": "PROPERTY",
+        "name": "property"
+      },
+      {
+        "help": "Write proof artifacts under DIR",
+        "metavar": "DIR",
+        "name": "keep"
+      },
+      {
+        "help": "Append the report (with `run`: the stages' wall times, the exit reason) to FILE as one JSON line",
+        "metavar": "FILE.jsonl",
+        "name": "log"
+      },
+      {
+        "choices": [
+          "rust",
+          "lean"
+        ],
+        "help": "Certificate proposer (default: Rust, with Lean as the fallback when no Rust certificate checks; `rust`: no fallback; `lean`: the Lean proposer only)",
+        "metavar": "INFER",
+        "name": "infer"
+      },
+      {
+        "help": "Read the certificate from FILE instead of inferring one",
+        "metavar": "FILE",
+        "name": "cert"
+      },
+      {
+        "help": "Memory limit per Lean job (REL_MEM, default 4G)",
+        "metavar": "MEM",
+        "name": "mem"
+      },
+      {
+        "help": "The time budget in seconds (REL_TIMEOUT, default 3600). The stages get fixed shares of it: the safety attempt 1/20, certificate checking and lemma search 1/12 each, the bit-vector route 1/3",
+        "metavar": "TIMEOUT",
+        "name": "timeout"
+      },
+      {
+        "help": "Output registers (a0 on RV64, x0 on AArch64, r0 on Thumb by default). With --in-place, accepted for a single named AArch64 function or explicit Thumb ranges. For several Thumb ranges, supply RANGE=\"REG REG\", optionally repeated in the same argument with commas between ranges",
+        "metavar": "OUTS",
+        "name": "outs"
+      },
+      {
+        "help": "Unobserved stack bytes below the entry stack pointer",
+        "metavar": "ZONE",
+        "name": "zone"
+      },
+      {
+        "help": "Bytes below the entry stack pointer where the right function's entry memory may differ (RV64 general checker; `total_equiv_left_zone` in kernel mode)",
+        "metavar": "ENTRY_ZONE",
+        "name": "entry-zone"
+      },
+      {
+        "action": "append",
+        "help": "Additional entry fact in the selected proof route's term syntax (repeatable)",
+        "metavar": "PRE",
+        "name": "pre"
+      },
+      {
+        "help": "RV64 entry registers that hold sign-extended 32-bit values",
+        "metavar": "SEXT",
+        "name": "sext"
+      },
+      {
+        "action": "append",
+        "help": "RV64 signed entry range REG:LO:HI (repeatable)",
+        "metavar": "RANGE",
+        "name": "range"
+      },
+      {
+        "action": "append",
+        "help": "DAG memory range REG:OFF:LEN (AArch64 also allows :ro)",
+        "metavar": "REGION",
+        "name": "region"
+      },
+      {
+        "help": "RV64 normalization rules and their proof provenance; its `(goal …)` items are goals of the path checker proved by hand (docs/implementation/relational-checker.md)",
+        "metavar": "LEMMAS",
+        "name": "lemmas"
+      },
+      {
+        "help": "Report each path-checker goal still undecided after N seconds as a goal to prove by hand (0: off; default 60)",
+        "metavar": "GOAL_SECS",
+        "name": "goal-secs"
+      },
+      {
+        "help": "After a rejection with an open goal, assume it and check again, up to N times (default 0)",
+        "metavar": "GOAL_ROUNDS",
+        "name": "goal-rounds"
+      },
+      {
+        "help": "Which checker runs (default auto). With several functions in place (`ORIG PATCHED --function F,G --in-place`), `F=STRATEGY[,G=…]` per function; `--cert` and `--lemmas` take `F=FILE[,G=…]` there too",
+        "metavar": "STRATEGY",
+        "name": "strategy"
+      },
+      {
+        "action": "store_true",
+        "help": "Omit the typed checker's unary facts at cuts (RV64 STy, AArch64 point types)",
+        "max": 0,
+        "metavar": "NO_STY",
+        "min": 0,
+        "name": "no-sty"
+      },
+      {
+        "action": "store_true",
+        "help": "Omit RV64 capability separation facts",
+        "max": 0,
+        "metavar": "NO_CAP",
+        "min": 0,
+        "name": "no-cap"
+      },
+      {
+        "help": "Select the architecture of the assembly pair",
+        "metavar": "TARGET",
+        "name": "target"
+      },
+      {
+        "action": "store_true",
+        "help": "AArch64 exact proof of all GPRs, NZCV, all SIMD bits and all memory bytes at exit, with the common entry conditions and no certificate input restrictions",
+        "max": 0,
+        "metavar": "FULL_OBSERVATIONS",
+        "min": 0,
+        "name": "full-observations"
+      },
+      {
+        "help": "AArch64: error-bounded equivalence; the declared floating-point outputs (--fp-out) may differ by at most EPS (N, N/M, 1e-9, 2^-30), everything else stays exact",
+        "metavar": "EPS",
+        "name": "approx"
+      },
+      {
+        "help": "Fixed FP specification bound to the original ELF digest and function (JSON)",
+        "metavar": "FILE",
+        "name": "contract"
+      },
+      {
+        "action": "append",
+        "help": "With --approx: a floating-point output, its address over the entry registers or a register `dJ` (`sJ` with --fp32) or a lane `vJ.I`, e.g. d0 for a returned double (repeatable); `OUT@ABS` or `OUT@ABS,REL` gives it its own tolerance `|L - R| <= ABS + REL·|L|`",
+        "metavar": "ADDR|dJ[@ABS[,REL]]",
+        "name": "fp-out"
+      },
+      {
+        "help": "With --approx: a relative part of the default tolerance, `|L - R| <= EPS + REL·|L|` (outputs after a loop and output arrays use EPS alone)",
+        "metavar": "REL",
+        "name": "approx-rel"
+      },
+      {
+        "action": "append",
+        "help": "With --approx: an input and the bound of its magnitude, `dJ:B` or `[ADDR]:B` (repeatable)",
+        "metavar": "TERM:BOUND",
+        "name": "fp-in"
+      },
+      {
+        "action": "append",
+        "help": "With --approx: two inputs the sides read differently and the bound of their difference, `A:B:DELTA` (`|A - B| <= DELTA`; repeatable): a Lipschitz-style contract of one function against a perturbed argument, straight-line code only",
+        "metavar": "A:B:DELTA",
+        "name": "fp-near"
+      },
+      {
+        "action": "store_true",
+        "help": "With --approx: binary32 values instead of binary64",
+        "max": 0,
+        "metavar": "FP32",
+        "min": 0,
+        "name": "fp32"
+      },
+      {
+        "help": "With --approx: a loop; its trip-count register and the bound assumed on it, `xR:N`, or `N` with the register found from the loop's `subs` (the error bound grows with N)",
+        "metavar": "xR:N",
+        "name": "fp-trip"
+      },
+      {
+        "action": "append",
+        "help": "With --fp-trip: an array the loop reads, its base register and the bound of each of its trip-count elements, `xR:B` (repeatable)",
+        "metavar": "xR:BOUND",
+        "name": "fp-array"
+      },
+      {
+        "help": "With --fp-trip: the vector register holding the accumulator (default 0, `d0`/`s0`)",
+        "metavar": "J",
+        "name": "fp-acc"
+      },
+      {
+        "help": "With --fp-trip: the accumulator's 64-bit lanes on each side, `L:R` (`1:2`: the right side sums two elements per iteration in a `.2d` register, the left side's loop runs twice per iteration). A hint: it assumes nothing, the trip count's multiple is --fp-trip-multiple's",
+        "metavar": "L:R",
+        "name": "fp-lanes"
+      },
+      {
+        "help": "With --fp-trip: the right loop unrolled K times (K of its lanes' elements one after the other per iteration, the left loop run K times per iteration). A hint, like --fp-lanes",
+        "metavar": "K",
+        "name": "fp-unroll"
+      },
+      {
+        "help": "With --fp-trip: a map loop's output array, its base register `xR`: each of its trip-count elements within EPS of the other side's (each array the loop reads is assumed to be this one or disjoint from it)",
+        "metavar": "xR",
+        "name": "fp-aout"
+      },
+      {
+        "help": "With --fp-trip and no --fp-array: the bound of every element of the arrays the loop reads, which are then found from its floating-point loads (reported as `inferred`)",
+        "metavar": "B",
+        "name": "fp-elem"
+      },
+      {
+        "help": "With --fp-trip: the trip count is assumed a multiple of K (a power of two; part of the specification, listed in the report's `assumptions`). A loop whose accumulators take several elements per iteration (`--fp-lanes 1:2`) is rejected without it",
+        "metavar": "K",
+        "name": "fp-trip-multiple"
+      },
+      {
+        "action": "store_true",
+        "help": "With --approx: also report the least bound the check accepts (`bound`, to within 2^-12; a search of many checks, a report and not a proof)",
+        "max": 0,
+        "metavar": "APPROX_BOUND",
+        "min": 0,
+        "name": "approx-bound"
+      },
+      {
+        "action": "store_true",
+        "help": "Two ELF files: also prove that they are equal outside the replaced region (both ET_EXEC, the functions at the same address)",
+        "max": 0,
+        "metavar": "IN_PLACE",
+        "min": 0,
+        "name": "in-place"
+      },
+      {
+        "help": "A Lean module exporting `MODULE.certificate`, the proof to bind to the two ELF files (AArch64, Thumb-2; a Thumb pair without it uses the certified firmware pair)",
+        "metavar": "MODULE",
+        "name": "certificate"
+      },
+      {
+        "action": "append",
+        "help": "A hand-written region equivalence `FUNC=Module.theorem` used for FUNC in place of the checks (repeatable; docs/specification/replacement.md). For one RV64 function, `FUNC=MODULE:THEOREM` proves the statement `proof export ORIG:FUNC CAND --name NAME` wrote (`<ROOT>.NAME.Region`, the observed registers only)",
+        "metavar": "FUNC=THEOREM",
+        "name": "region-proof"
+      },
+      {
+        "help": "The Lean module name of the generated instance (`<ROOT>.<NAME>`)",
+        "metavar": "NAME",
+        "name": "name"
+      },
+      {
+        "help": "The module root of the generated modules: a dotted Lean module prefix that a `lean_lib` of the Lean project covers (default: `Generated`)",
+        "metavar": "ROOT",
+        "name": "module-root"
+      },
+      {
+        "help": "The Lean project that receives the generated modules (default: lean)",
+        "metavar": "DIR",
+        "name": "lean-dir"
+      },
+      {
+        "action": "store_true",
+        "help": "Replace existing generated modules",
+        "max": 0,
+        "metavar": "OVERWRITE",
+        "min": 0,
+        "name": "overwrite"
+      },
+      {
+        "action": "store_true",
+        "help": "Opt-in: also generate per-binary Lean scan modules under `<ROOT>.<NAME>*.Scan`",
+        "max": 0,
+        "metavar": "KERNEL_SCANS",
+        "min": 0,
+        "name": "kernel-scans"
+      },
+      {
+        "action": "append",
+        "help": "Out-of-place placement address inside `.text` (`HEX`, or `FUNC=HEX` repeatable for several functions)",
+        "metavar": "HEX | FUNC=HEX",
+        "name": "place"
+      },
+      {
+        "help": "A new segment, when no unused text holds the candidate, goes just below the lowest `PT_LOAD` and at or above `HEX`, the deployment's `vm.mmap_min_addr`. The program break stays, so heap addresses agree. Without it the segment goes above the break",
+        "metavar": "HEX",
+        "name": "low-segment"
+      },
+      {
+        "help": "AArch64 shared library (`ORIG.so:FUNCTION CAND.s[:FN]`): write the patched library to FILE, the candidate in place, in unused text (`--place HEX` to choose) or in a new segment (`--new-segment`, or when nothing else holds it), and prove it (docs/deployment.md)",
+        "metavar": "FILE",
+        "name": "patched"
+      },
+      {
+        "action": "store_true",
+        "help": "With `--patched`: place the candidate in a new segment even if unused text holds it",
+        "max": 0,
+        "metavar": "NEW_SEGMENT",
+        "min": 0,
+        "name": "new-segment"
+      },
+      {
+        "help": "The region's stack zone: bytes below the entry `sp` the candidate may leave different, followed after the region by the stack map",
+        "metavar": "STACK_ZONE",
+        "name": "stack-zone"
+      },
+      {
+        "help": "One function: annotated assembly for the original region, with the same function name as the candidate (its linked words must match the ELF region)",
+        "hidden": true,
+        "metavar": "FILE.s",
+        "name": "original-asm"
+      },
+      {
+        "help": "One function: the candidate independently linked at the original region address, with the shared ELF context",
+        "hidden": true,
+        "metavar": "FILE.elf",
+        "name": "linked-candidate"
+      },
+      {
+        "action": "store_true",
+        "help": "One function: write the modules even if a precheck of a kernel scan fails",
+        "hidden": true,
+        "max": 0,
+        "metavar": "FORCE",
+        "min": 0,
+        "name": "force"
+      },
+      {
+        "help": "One function: the registers that may differ after the region (ABI names), for the dead maps' walks",
+        "hidden": true,
+        "metavar": "REGS",
+        "name": "dead-regs"
+      },
+      {
+        "action": "append",
+        "help": "One function: a candidate indirect call edge SOURCE:ENTRY (hex), whose coverage the caller proves in Lean",
+        "hidden": true,
+        "metavar": "INDIRECT_CALLS",
+        "name": "indirect-call"
+      },
+      {
+        "help": "Override the safety attempt's share of --timeout (REL_SAFE_SECS)",
+        "hidden": true,
+        "metavar": "SAFE_SECS",
+        "name": "safe-secs"
+      },
+      {
+        "help": "Override certificate checking's share (REL_SAT_SECS)",
+        "hidden": true,
+        "metavar": "SAT_SECS",
+        "name": "sat-secs"
+      },
+      {
+        "help": "Override the bit-vector route's share (REL_BV_SECS)",
+        "hidden": true,
+        "metavar": "BV_SECS",
+        "name": "bv-secs"
+      },
+      {
+        "help": "Override lemma search's share (REL_LEMMA_SECS)",
+        "hidden": true,
+        "metavar": "LEMMA_SECS",
+        "name": "lemma-secs"
+      },
+      {
+        "action": "store_true",
+        "help": "The path checker over individual paths rather than blocks",
+        "hidden": true,
+        "max": 0,
+        "metavar": "PATHS",
+        "min": 0,
+        "name": "paths"
+      },
+      {
+        "action": "store_true",
+        "help": "Kernel-mode artifacts (as `--kernel-only` selects), for a checker run from the replacement route",
+        "hidden": true,
+        "max": 0,
+        "metavar": "KERNEL",
+        "min": 0,
+        "name": "kernel"
+      },
+      {
+        "action": "store_true",
+        "help": "Require typed exports",
+        "max": 0,
+        "metavar": "REQUIRE_TYPED",
+        "min": 0,
+        "name": "require-typed"
+      },
+      {
+        "help": "Typed annotation sources for named binary functions",
+        "metavar": "LEFT.s,RIGHT.s",
+        "name": "annotations"
+      },
+      {
+        "action": "store_true",
+        "help": "Report the linked images and label mappings instead of checking",
+        "hidden": true,
+        "max": 0,
+        "metavar": "SIDES",
+        "min": 0,
+        "name": "sides"
+      }
+    ]
+  },
+  "equiv dev": {
+    "about": "Developer tools: segment derivations, linking, signatures, solvers, lemma files, the dead-map and address-origin tables, the linked-range checker",
+    "args": [],
+    "hidden": true
+  },
+  "equiv dev addr-origins": {
+    "about": "Enumerate candidate RV64 code address origins from a static ELF",
+    "args": [
+      {
+        "help": "Static RV64 ELF image",
+        "metavar": "ELF",
+        "name": "elf",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "append",
+        "help": "Target interval LO:HI in hex (half open). Defaults to the executable LOAD ranges",
+        "metavar": "TARGETS",
+        "name": "targets"
+      }
+    ],
+    "hidden": true
+  },
+  "equiv dev check-ranges": {
+    "about": "Run the RV64 straight-line Rust checker on linked ELF ranges (`--left FILE:ENTRY:SIZE --right FILE:ENTRY:SIZE`)",
+    "args": [
+      {
+        "metavar": "FILE:ENTRY:SIZE",
+        "name": "left",
+        "required": true
+      },
+      {
+        "metavar": "FILE:ENTRY:SIZE",
+        "name": "right",
+        "required": true
+      },
+      {
+        "help": "RV64 output registers as a comma-separated list",
+        "metavar": "OUTS",
+        "name": "outs"
+      },
+      {
+        "help": "Unobserved stack bytes below the entry stack pointer",
+        "metavar": "ZONE",
+        "name": "zone"
+      },
+      {
+        "metavar": "BOUND",
+        "name": "bound"
+      },
+      {
+        "metavar": "SIG",
+        "name": "sig"
+      },
+      {
+        "metavar": "LEMMAS",
+        "name": "lemmas"
+      },
+      {
+        "action": "store_true",
+        "max": 0,
+        "metavar": "LEAN_CHECK",
+        "min": 0,
+        "name": "lean-check"
+      },
+      {
+        "metavar": "SEXT",
+        "name": "sext"
+      },
+      {
+        "action": "append",
+        "metavar": "RANGES",
+        "name": "range"
+      },
+      {
+        "action": "append",
+        "metavar": "ASSUMPTIONS",
+        "name": "assume"
+      },
+      {
+        "action": "store_true",
+        "help": "Write the verdict and lemma provenance as one JSON object",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      }
+    ],
+    "hidden": true
+  },
+  "equiv dev fn-mask": {
+    "about": "The dead map of a function and its leaf callees for a lockstep (Lean-checked table)",
+    "args": [
+      {
+        "help": "The executable",
+        "metavar": "ELF",
+        "name": "elf",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "The seed `PC:R,R,…` (registers by number)",
+        "metavar": "SEED",
+        "name": "seed",
+        "required": true
+      },
+      {
+        "action": "append",
+        "help": "A range `LO:HI` of the walk (repeatable)",
+        "metavar": "RANGES",
+        "name": "range",
+        "required": true
+      },
+      {
+        "action": "append",
+        "help": "The pc of a `ret` that leaves the function (repeatable)",
+        "metavar": "EXITS",
+        "name": "exit"
+      },
+      {
+        "help": "Registers that may differ after a callee returns (`R,R,…`), besides those already",
+        "metavar": "CLOBBER",
+        "name": "clobber"
+      },
+      {
+        "help": "The Lean namespace of the output",
+        "metavar": "NAMESPACE",
+        "name": "namespace",
+        "required": true
+      },
+      {
+        "help": "The Lean file to write",
+        "metavar": "OUT",
+        "name": "out",
+        "required": true
+      }
+    ],
+    "hidden": true
+  },
+  "equiv dev layout": {
+    "about": "Audit ELF layout outside the union of the selected ranges. No semantic claim",
+    "args": [
+      {
+        "metavar": "ORIGINAL",
+        "name": "original",
+        "positional": true,
+        "required": true
+      },
+      {
+        "metavar": "PATCHED",
+        "name": "patched",
+        "positional": true,
+        "required": true
+      },
+      {
+        "metavar": "KEEP",
+        "name": "keep",
+        "required": true
+      },
+      {
+        "action": "append",
+        "max": 18446744073709551615,
+        "metavar": "REGIONS",
+        "min": 1,
+        "name": "regions",
+        "positional": true,
+        "required": true
+      }
+    ],
+    "hidden": true
+  },
+  "equiv dev lemmas": {
+    "about": "Check lemmas and report their provenance",
+    "args": [
+      {
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "max": 0,
+        "metavar": "LEAN_CHECK",
+        "min": 0,
+        "name": "lean-check"
+      },
+      {
+        "metavar": "EMIT_LEAN",
+        "name": "emit-lean"
+      },
+      {
+        "action": "store_true",
+        "max": 0,
+        "metavar": "LEAN_RULES",
+        "min": 0,
+        "name": "lean-rules"
+      }
+    ],
+    "hidden": true
+  },
+  "equiv dev link": {
+    "about": "Assemble and link a function and print ELF:ENTRY:SIZE",
+    "args": [
+      {
+        "metavar": "SOURCE",
+        "name": "source",
+        "positional": true,
+        "required": true
+      },
+      {
+        "metavar": "DIR",
+        "name": "dir",
+        "positional": true,
+        "required": true
+      },
+      {
+        "metavar": "TAG",
+        "name": "tag",
+        "positional": true
+      }
+    ],
+    "hidden": true
+  },
+  "equiv dev segment": {
+    "about": "Produce an untrusted RV64 segment derivation for Lean replay",
+    "args": [
+      {
+        "help": "A linked RV64 function range as ELF:START:SIZE",
+        "metavar": "IMAGE",
+        "name": "image"
+      },
+      {
+        "action": "append",
+        "help": "Raw 32-bit instruction words, comma-separated",
+        "metavar": "WORDS",
+        "name": "words"
+      },
+      {
+        "help": "Base address for --words",
+        "metavar": "BASE",
+        "name": "base"
+      },
+      {
+        "help": "Segment entry PC (defaults to the start of the range)",
+        "metavar": "ENTRY",
+        "name": "entry"
+      },
+      {
+        "action": "append",
+        "help": "Stop at PC on the specified arrival, counted after steps. May be repeated",
+        "metavar": "PC:VISITS",
+        "name": "cut"
+      },
+      {
+        "help": "Maximum number of instructions on each path",
+        "metavar": "FUEL",
+        "name": "fuel"
+      },
+      {
+        "action": "store_true",
+        "help": "Propose pruning Rust-constant branches. Lean must confirm each choice",
+        "max": 0,
+        "metavar": "PRUNE_CONSTANTS",
+        "min": 0,
+        "name": "prune-constants"
+      },
+      {
+        "action": "append",
+        "help": "Propose a particular branch at a PC. Lean must prove the choice under the path",
+        "metavar": "PC:BOOL",
+        "name": "choose"
+      },
+      {
+        "action": "append",
+        "help": "Segment-entry fact in the existing relational term syntax. Soundness is a Lean premise",
+        "metavar": "TERM",
+        "name": "seed"
+      },
+      {
+        "action": "store_true",
+        "help": "Use the existing arithmetic decider for selected local branch checks",
+        "max": 0,
+        "metavar": "ARITHMETIC",
+        "min": 0,
+        "name": "arithmetic"
+      },
+      {
+        "action": "store_true",
+        "help": "Find path-specific branch witnesses via graph lookup and bounded SMT search. Each proposal is checked by Lean's arithmetic decider at the exact tree node",
+        "max": 0,
+        "metavar": "AUTO_WITNESSES",
+        "min": 0,
+        "name": "auto-witnesses"
+      },
+      {
+        "action": "store_true",
+        "help": "Use the existing path-aware load resolver",
+        "max": 0,
+        "metavar": "RESOLVE_LOADS",
+        "min": 0,
+        "name": "resolve-loads"
+      },
+      {
+        "help": "Import an existing HandRefs table and its HandOk proof as MODULE[:NAMESPACE]",
+        "metavar": "MODULE[:NAMESPACE]",
+        "name": "hand-witnesses"
+      },
+      {
+        "help": "Lean namespace for this plan, so independently exported plans can be imported together",
+        "metavar": "NAMESPACE",
+        "name": "namespace"
+      },
+      {
+        "help": "Write a kernel-checkable Lean replay module to this file",
+        "metavar": "EMIT_LEAN",
+        "name": "emit-lean",
+        "required": true
+      }
+    ],
+    "hidden": true
+  },
+  "equiv dev sig": {
+    "about": "Print the regions and input ranges of an RV64 signature as JSON",
+    "args": [
+      {
+        "metavar": "SOURCE",
+        "name": "source",
+        "positional": true,
+        "required": true
+      }
+    ],
+    "hidden": true
+  },
+  "equiv dev solvers": {
+    "about": "Print the active SMT solvers",
+    "args": [],
+    "hidden": true
+  },
+  "equiv object": {
+    "about": "Inspect or patch relocatable ELF objects and archives",
+    "args": []
+  },
+  "equiv object inspect": {
+    "about": "Read bytes, symbols, and relocations without applying a layout",
+    "args": [
+      {
+        "help": "FILE.o:FUNCTION, FILE.a:FUNCTION, or FILE.a:MEMBER:FUNCTION",
+        "metavar": "INPUT",
+        "name": "input",
+        "positional": true,
+        "required": true
+      }
+    ]
+  },
+  "equiv object patch": {
+    "about": "Write an in-place object/archive patch after checking its relocation fields",
+    "args": [
+      {
+        "help": "FILE.o:FUNCTION, FILE.a:FUNCTION, or FILE.a:MEMBER:FUNCTION",
+        "metavar": "ORIGINAL",
+        "name": "original",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "FILE.o:FUNCTION, FILE.a[:MEMBER]:FUNCTION, or FILE.s[:FUNCTION]",
+        "metavar": "CANDIDATE",
+        "name": "candidate",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "Byte offset within the original function",
+        "metavar": "OFFSET",
+        "name": "offset"
+      },
+      {
+        "help": "Length of the region being replaced. Defaults to the rest of the function",
+        "metavar": "SIZE",
+        "name": "size"
+      },
+      {
+        "help": "Write to a new file. The archive index and all other members are preserved",
+        "metavar": "PATCHED",
+        "name": "patched",
+        "required": true
+      }
+    ]
+  },
+  "equiv object prove": {
+    "about": "Prove an object slice with the section placement left arbitrary",
+    "args": [
+      {
+        "metavar": "ORIGINAL",
+        "name": "original",
+        "positional": true,
+        "required": true
+      },
+      {
+        "metavar": "CANDIDATE",
+        "name": "candidate",
+        "positional": true,
+        "required": true
+      },
+      {
+        "metavar": "OFFSET",
+        "name": "offset"
+      },
+      {
+        "metavar": "SIZE",
+        "name": "size"
+      },
+      {
+        "metavar": "PATCHED",
+        "name": "patched"
+      },
+      {
+        "metavar": "KEEP",
+        "name": "keep"
+      },
+      {
+        "metavar": "LEAN_DIR",
+        "name": "lean-dir"
+      },
+      {
+        "help": "Existing path-checker certificate with addresses relative to the selected slice",
+        "metavar": "CERT",
+        "name": "cert"
+      },
+      {
+        "help": "Hand-proved Thumb path-checker goals",
+        "metavar": "LEMMAS",
+        "name": "lemmas"
+      }
+    ],
+    "hidden": true
+  },
+  "equiv prove": {
+    "about": "Prove equivalence (or refinement) in Lean; exits 0 only when the theorem is established",
+    "args": [
+      {
+        "help": "The original: `FILE.s[:FUNCTION]`, `FILE.elf:FUNCTION`, `FILE.elf:START:END`, or a whole `FILE.elf` (a program; with `--function`)",
+        "metavar": "ORIG",
+        "name": "orig",
+        "positional": true,
+        "required": true
+      },
+      {
+        "aliases": [
+          "offset"
+        ],
+        "help": "Byte offset of a relocatable object region within the named function",
+        "metavar": "OBJECT_OFFSET",
+        "name": "object-offset"
+      },
+      {
+        "aliases": [
+          "size"
+        ],
+        "help": "Size of a relocatable object region. Defaults to the rest of the function",
+        "metavar": "OBJECT_SIZE",
+        "name": "object-size"
+      },
+      {
+        "help": "The candidate: `FILE.s[:FUNCTION]` (one per function, comma-separated), or a linked ELF file",
+        "metavar": "CAND",
+        "name": "cand",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "The functions of ORIG.elf the candidate replaces (`F[,G…]`, one candidate per function; `F=G` or `F=0xSTART:0xEND` names the candidate ELF's code)",
+        "metavar": "F[,G…]",
+        "name": "function"
+      },
+      {
+        "choices": [
+          "function",
+          "region",
+          "program",
+          "deployment"
+        ],
+        "help": "What the theorem must cover at least: `function`, `region` (the replacement theorem: the function replaced, the rest unchanged), `program`, or `deployment` (from launch or reset to exit). Default: what the inputs give",
+        "metavar": "SCOPE",
+        "name": "scope"
+      },
+      {
+        "choices": [
+          "equivalence",
+          "refinement"
+        ],
+        "help": "The relation required: `equivalence` (the default where it is defined) or `refinement` (deployment results are refinement)",
+        "metavar": "PROPERTY",
+        "name": "property"
+      },
+      {
+        "help": "Write proof artifacts under DIR",
+        "metavar": "DIR",
+        "name": "keep"
+      },
+      {
+        "help": "Append the report (with `run`: the stages' wall times, the exit reason) to FILE as one JSON line",
+        "metavar": "FILE.jsonl",
+        "name": "log"
+      },
+      {
+        "choices": [
+          "rust",
+          "lean"
+        ],
+        "help": "Certificate proposer (default: Rust, with Lean as the fallback when no Rust certificate checks; `rust`: no fallback; `lean`: the Lean proposer only)",
+        "metavar": "INFER",
+        "name": "infer"
+      },
+      {
+        "help": "Read the certificate from FILE instead of inferring one",
+        "metavar": "FILE",
+        "name": "cert"
+      },
+      {
+        "help": "Memory limit per Lean job (REL_MEM, default 4G)",
+        "metavar": "MEM",
+        "name": "mem"
+      },
+      {
+        "help": "The time budget in seconds (REL_TIMEOUT, default 3600). The stages get fixed shares of it: the safety attempt 1/20, certificate checking and lemma search 1/12 each, the bit-vector route 1/3",
+        "metavar": "TIMEOUT",
+        "name": "timeout"
+      },
+      {
+        "help": "Output registers (a0 on RV64, x0 on AArch64, r0 on Thumb by default). With --in-place, accepted for a single named AArch64 function or explicit Thumb ranges. For several Thumb ranges, supply RANGE=\"REG REG\", optionally repeated in the same argument with commas between ranges",
+        "metavar": "OUTS",
+        "name": "outs"
+      },
+      {
+        "help": "Unobserved stack bytes below the entry stack pointer",
+        "metavar": "ZONE",
+        "name": "zone"
+      },
+      {
+        "help": "Bytes below the entry stack pointer where the right function's entry memory may differ (RV64 general checker; `total_equiv_left_zone` in kernel mode)",
+        "metavar": "ENTRY_ZONE",
+        "name": "entry-zone"
+      },
+      {
+        "action": "append",
+        "help": "Additional entry fact in the selected proof route's term syntax (repeatable)",
+        "metavar": "PRE",
+        "name": "pre"
+      },
+      {
+        "help": "RV64 entry registers that hold sign-extended 32-bit values",
+        "metavar": "SEXT",
+        "name": "sext"
+      },
+      {
+        "action": "append",
+        "help": "RV64 signed entry range REG:LO:HI (repeatable)",
+        "metavar": "RANGE",
+        "name": "range"
+      },
+      {
+        "action": "append",
+        "help": "DAG memory range REG:OFF:LEN (AArch64 also allows :ro)",
+        "metavar": "REGION",
+        "name": "region"
+      },
+      {
+        "help": "RV64 normalization rules and their proof provenance; its `(goal …)` items are goals of the path checker proved by hand (docs/implementation/relational-checker.md)",
+        "metavar": "LEMMAS",
+        "name": "lemmas"
+      },
+      {
+        "help": "Report each path-checker goal still undecided after N seconds as a goal to prove by hand (0: off; default 60)",
+        "metavar": "GOAL_SECS",
+        "name": "goal-secs"
+      },
+      {
+        "help": "After a rejection with an open goal, assume it and check again, up to N times (default 0)",
+        "metavar": "GOAL_ROUNDS",
+        "name": "goal-rounds"
+      },
+      {
+        "help": "Which checker runs (default auto). With several functions in place (`ORIG PATCHED --function F,G --in-place`), `F=STRATEGY[,G=…]` per function; `--cert` and `--lemmas` take `F=FILE[,G=…]` there too",
+        "metavar": "STRATEGY",
+        "name": "strategy"
+      },
+      {
+        "action": "store_true",
+        "help": "Omit the typed checker's unary facts at cuts (RV64 STy, AArch64 point types)",
+        "max": 0,
+        "metavar": "NO_STY",
+        "min": 0,
+        "name": "no-sty"
+      },
+      {
+        "action": "store_true",
+        "help": "Omit RV64 capability separation facts",
+        "max": 0,
+        "metavar": "NO_CAP",
+        "min": 0,
+        "name": "no-cap"
+      },
+      {
+        "help": "Select the architecture of the assembly pair",
+        "metavar": "TARGET",
+        "name": "target"
+      },
+      {
+        "action": "store_true",
+        "help": "AArch64 exact proof of all GPRs, NZCV, all SIMD bits and all memory bytes at exit, with the common entry conditions and no certificate input restrictions",
+        "max": 0,
+        "metavar": "FULL_OBSERVATIONS",
+        "min": 0,
+        "name": "full-observations"
+      },
+      {
+        "help": "AArch64: error-bounded equivalence; the declared floating-point outputs (--fp-out) may differ by at most EPS (N, N/M, 1e-9, 2^-30), everything else stays exact",
+        "metavar": "EPS",
+        "name": "approx"
+      },
+      {
+        "help": "Fixed FP specification bound to the original ELF digest and function (JSON)",
+        "metavar": "FILE",
+        "name": "contract"
+      },
+      {
+        "action": "append",
+        "help": "With --approx: a floating-point output, its address over the entry registers or a register `dJ` (`sJ` with --fp32) or a lane `vJ.I`, e.g. d0 for a returned double (repeatable); `OUT@ABS` or `OUT@ABS,REL` gives it its own tolerance `|L - R| <= ABS + REL·|L|`",
+        "metavar": "ADDR|dJ[@ABS[,REL]]",
+        "name": "fp-out"
+      },
+      {
+        "help": "With --approx: a relative part of the default tolerance, `|L - R| <= EPS + REL·|L|` (outputs after a loop and output arrays use EPS alone)",
+        "metavar": "REL",
+        "name": "approx-rel"
+      },
+      {
+        "action": "append",
+        "help": "With --approx: an input and the bound of its magnitude, `dJ:B` or `[ADDR]:B` (repeatable)",
+        "metavar": "TERM:BOUND",
+        "name": "fp-in"
+      },
+      {
+        "action": "append",
+        "help": "With --approx: two inputs the sides read differently and the bound of their difference, `A:B:DELTA` (`|A - B| <= DELTA`; repeatable): a Lipschitz-style contract of one function against a perturbed argument, straight-line code only",
+        "metavar": "A:B:DELTA",
+        "name": "fp-near"
+      },
+      {
+        "action": "store_true",
+        "help": "With --approx: binary32 values instead of binary64",
+        "max": 0,
+        "metavar": "FP32",
+        "min": 0,
+        "name": "fp32"
+      },
+      {
+        "help": "With --approx: a loop; its trip-count register and the bound assumed on it, `xR:N`, or `N` with the register found from the loop's `subs` (the error bound grows with N)",
+        "metavar": "xR:N",
+        "name": "fp-trip"
+      },
+      {
+        "action": "append",
+        "help": "With --fp-trip: an array the loop reads, its base register and the bound of each of its trip-count elements, `xR:B` (repeatable)",
+        "metavar": "xR:BOUND",
+        "name": "fp-array"
+      },
+      {
+        "help": "With --fp-trip: the vector register holding the accumulator (default 0, `d0`/`s0`)",
+        "metavar": "J",
+        "name": "fp-acc"
+      },
+      {
+        "help": "With --fp-trip: the accumulator's 64-bit lanes on each side, `L:R` (`1:2`: the right side sums two elements per iteration in a `.2d` register, the left side's loop runs twice per iteration). A hint: it assumes nothing, the trip count's multiple is --fp-trip-multiple's",
+        "metavar": "L:R",
+        "name": "fp-lanes"
+      },
+      {
+        "help": "With --fp-trip: the right loop unrolled K times (K of its lanes' elements one after the other per iteration, the left loop run K times per iteration). A hint, like --fp-lanes",
+        "metavar": "K",
+        "name": "fp-unroll"
+      },
+      {
+        "help": "With --fp-trip: a map loop's output array, its base register `xR`: each of its trip-count elements within EPS of the other side's (each array the loop reads is assumed to be this one or disjoint from it)",
+        "metavar": "xR",
+        "name": "fp-aout"
+      },
+      {
+        "help": "With --fp-trip and no --fp-array: the bound of every element of the arrays the loop reads, which are then found from its floating-point loads (reported as `inferred`)",
+        "metavar": "B",
+        "name": "fp-elem"
+      },
+      {
+        "help": "With --fp-trip: the trip count is assumed a multiple of K (a power of two; part of the specification, listed in the report's `assumptions`). A loop whose accumulators take several elements per iteration (`--fp-lanes 1:2`) is rejected without it",
+        "metavar": "K",
+        "name": "fp-trip-multiple"
+      },
+      {
+        "action": "store_true",
+        "help": "With --approx: also report the least bound the check accepts (`bound`, to within 2^-12; a search of many checks, a report and not a proof)",
+        "max": 0,
+        "metavar": "APPROX_BOUND",
+        "min": 0,
+        "name": "approx-bound"
+      },
+      {
+        "action": "store_true",
+        "help": "Two ELF files: also prove that they are equal outside the replaced region (both ET_EXEC, the functions at the same address)",
+        "max": 0,
+        "metavar": "IN_PLACE",
+        "min": 0,
+        "name": "in-place"
+      },
+      {
+        "help": "A Lean module exporting `MODULE.certificate`, the proof to bind to the two ELF files (AArch64, Thumb-2; a Thumb pair without it uses the certified firmware pair)",
+        "metavar": "MODULE",
+        "name": "certificate"
+      },
+      {
+        "action": "append",
+        "help": "A hand-written region equivalence `FUNC=Module.theorem` used for FUNC in place of the checks (repeatable; docs/specification/replacement.md). For one RV64 function, `FUNC=MODULE:THEOREM` proves the statement `proof export ORIG:FUNC CAND --name NAME` wrote (`<ROOT>.NAME.Region`, the observed registers only)",
+        "metavar": "FUNC=THEOREM",
+        "name": "region-proof"
+      },
+      {
+        "help": "The Lean module name of the generated instance (`<ROOT>.<NAME>`)",
+        "metavar": "NAME",
+        "name": "name"
+      },
+      {
+        "help": "The module root of the generated modules: a dotted Lean module prefix that a `lean_lib` of the Lean project covers (default: `Generated`)",
+        "metavar": "ROOT",
+        "name": "module-root"
+      },
+      {
+        "help": "The Lean project that receives the generated modules (default: lean)",
+        "metavar": "DIR",
+        "name": "lean-dir"
+      },
+      {
+        "action": "store_true",
+        "help": "Replace existing generated modules",
+        "max": 0,
+        "metavar": "OVERWRITE",
+        "min": 0,
+        "name": "overwrite"
+      },
+      {
+        "action": "store_true",
+        "help": "Opt-in: also generate per-binary Lean scan modules under `<ROOT>.<NAME>*.Scan`",
+        "max": 0,
+        "metavar": "KERNEL_SCANS",
+        "min": 0,
+        "name": "kernel-scans"
+      },
+      {
+        "action": "append",
+        "help": "Out-of-place placement address inside `.text` (`HEX`, or `FUNC=HEX` repeatable for several functions)",
+        "metavar": "HEX | FUNC=HEX",
+        "name": "place"
+      },
+      {
+        "help": "A new segment, when no unused text holds the candidate, goes just below the lowest `PT_LOAD` and at or above `HEX`, the deployment's `vm.mmap_min_addr`. The program break stays, so heap addresses agree. Without it the segment goes above the break",
+        "metavar": "HEX",
+        "name": "low-segment"
+      },
+      {
+        "help": "AArch64 shared library (`ORIG.so:FUNCTION CAND.s[:FN]`): write the patched library to FILE, the candidate in place, in unused text (`--place HEX` to choose) or in a new segment (`--new-segment`, or when nothing else holds it), and prove it (docs/deployment.md)",
+        "metavar": "FILE",
+        "name": "patched"
+      },
+      {
+        "action": "store_true",
+        "help": "With `--patched`: place the candidate in a new segment even if unused text holds it",
+        "max": 0,
+        "metavar": "NEW_SEGMENT",
+        "min": 0,
+        "name": "new-segment"
+      },
+      {
+        "help": "The region's stack zone: bytes below the entry `sp` the candidate may leave different, followed after the region by the stack map",
+        "metavar": "STACK_ZONE",
+        "name": "stack-zone"
+      },
+      {
+        "help": "One function: annotated assembly for the original region, with the same function name as the candidate (its linked words must match the ELF region)",
+        "hidden": true,
+        "metavar": "FILE.s",
+        "name": "original-asm"
+      },
+      {
+        "help": "One function: the candidate independently linked at the original region address, with the shared ELF context",
+        "hidden": true,
+        "metavar": "FILE.elf",
+        "name": "linked-candidate"
+      },
+      {
+        "action": "store_true",
+        "help": "One function: write the modules even if a precheck of a kernel scan fails",
+        "hidden": true,
+        "max": 0,
+        "metavar": "FORCE",
+        "min": 0,
+        "name": "force"
+      },
+      {
+        "help": "One function: the registers that may differ after the region (ABI names), for the dead maps' walks",
+        "hidden": true,
+        "metavar": "REGS",
+        "name": "dead-regs"
+      },
+      {
+        "action": "append",
+        "help": "One function: a candidate indirect call edge SOURCE:ENTRY (hex), whose coverage the caller proves in Lean",
+        "hidden": true,
+        "metavar": "INDIRECT_CALLS",
+        "name": "indirect-call"
+      },
+      {
+        "help": "Override the safety attempt's share of --timeout (REL_SAFE_SECS)",
+        "hidden": true,
+        "metavar": "SAFE_SECS",
+        "name": "safe-secs"
+      },
+      {
+        "help": "Override certificate checking's share (REL_SAT_SECS)",
+        "hidden": true,
+        "metavar": "SAT_SECS",
+        "name": "sat-secs"
+      },
+      {
+        "help": "Override the bit-vector route's share (REL_BV_SECS)",
+        "hidden": true,
+        "metavar": "BV_SECS",
+        "name": "bv-secs"
+      },
+      {
+        "help": "Override lemma search's share (REL_LEMMA_SECS)",
+        "hidden": true,
+        "metavar": "LEMMA_SECS",
+        "name": "lemma-secs"
+      },
+      {
+        "action": "store_true",
+        "help": "The path checker over individual paths rather than blocks",
+        "hidden": true,
+        "max": 0,
+        "metavar": "PATHS",
+        "min": 0,
+        "name": "paths"
+      },
+      {
+        "action": "store_true",
+        "help": "Kernel-mode artifacts (as `--kernel-only` selects), for a checker run from the replacement route",
+        "hidden": true,
+        "max": 0,
+        "metavar": "KERNEL",
+        "min": 0,
+        "name": "kernel"
+      },
+      {
+        "action": "store_true",
+        "help": "Require typed exports",
+        "max": 0,
+        "metavar": "REQUIRE_TYPED",
+        "min": 0,
+        "name": "require-typed"
+      },
+      {
+        "help": "Typed annotation sources for named binary functions",
+        "metavar": "LEFT.s,RIGHT.s",
+        "name": "annotations"
+      },
+      {
+        "action": "store_true",
+        "help": "Report the linked images and label mappings instead of checking",
+        "hidden": true,
+        "max": 0,
+        "metavar": "SIDES",
+        "min": 0,
+        "name": "sides"
+      }
+    ]
+  },
+  "manpage": {
+    "about": "Write the manual page, in roff",
+    "args": []
+  },
+  "proof": {
+    "about": "Lean proofs on their own: `export`, `check`, `inspect`",
+    "args": []
+  },
+  "proof bind": {
+    "about": "Reuse a trusted typed placement proof on two FILE:FUNCTION selectors. Pin the audited Stage2 module with NOCOMPILER_PROOF_SHA256",
+    "args": [
+      {
+        "metavar": "PROOF",
+        "name": "proof",
+        "positional": true,
+        "required": true
+      },
+      {
+        "metavar": "ORIGINAL",
+        "name": "original",
+        "positional": true,
+        "required": true
+      },
+      {
+        "metavar": "CANDIDATE",
+        "name": "candidate",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "Save the checked link theorem and its inputs in a new directory",
+        "metavar": "KEEP",
+        "name": "keep"
+      }
+    ]
+  },
+  "proof check": {
+    "about": "Check that FILE proves THEOREM (about ELF:FUNC with --for), with only the allowed axioms",
+    "args": [
+      {
+        "help": "The Lean file holding the proof (compiled as its own module)",
+        "metavar": "FILE.lean",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "The fully qualified theorem to check",
+        "metavar": "NAME",
+        "name": "theorem",
+        "required": true
+      },
+      {
+        "help": "Bind the theorem to this function of a linked program: it must state the generated statement about these ELF bytes",
+        "metavar": "ELF:FUNC",
+        "name": "for"
+      },
+      {
+        "help": "Verifier-owned Lean specification defining approvedStatement : Prop",
+        "metavar": "FILE.lean",
+        "name": "expect"
+      },
+      {
+        "help": "With --for: the candidate replacement (`CAND.s[:FUNCTION]`)",
+        "metavar": "CAND",
+        "name": "candidate"
+      },
+      {
+        "help": "With --for: the module root the statement's modules are exported under (a `lean_lib` of the Lean project covers it; default: `Generated`)",
+        "metavar": "ROOT",
+        "name": "module-root"
+      },
+      {
+        "help": "The Lean project (default: the installed or source-tree lean/)",
+        "metavar": "DIR",
+        "name": "lean-dir"
+      },
+      {
+        "help": "Time limit for each Lean job in seconds",
+        "metavar": "SECONDS",
+        "name": "timeout"
+      },
+      {
+        "help": "Memory limit for each Lean job, e.g. 8G",
+        "metavar": "MEM",
+        "name": "mem"
+      },
+      {
+        "action": "store_true",
+        "help": "Emit the report as JSON (the default; kept for symmetry with other commands)",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      }
+    ]
+  },
+  "proof export": {
+    "about": "Write Lean definitions for a replacement, whatever the checkers say: the region and the obligation a hand proof gives; one file (`-o`); or the program's modules (`--modules`)",
+    "args": [
+      {
+        "help": "The original: `ORIG.elf:FUNCTION`, `ORIG.elf:START:END` (RV64), or `ORIG.elf` with `--function`",
+        "metavar": "ORIG",
+        "name": "target",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "The candidate replacement, typed assembly `CAND.s[:FUNCTION]` (one per function, comma-separated). Without one (`-o` only): the region's code, domain and ELF binding",
+        "metavar": "CAND",
+        "name": "candidate",
+        "positional": true
+      },
+      {
+        "help": "The functions of ORIG.elf the candidate replaces (as `equiv prove --function`)",
+        "metavar": "F[,G…]",
+        "name": "function"
+      },
+      {
+        "help": "Write one Lean file here instead of modules of the Lean project",
+        "metavar": "OUT.lean",
+        "name": "output",
+        "short": "o"
+      },
+      {
+        "help": "With `-o`: the namespace of the definitions (default: from the file name)",
+        "metavar": "NS",
+        "name": "namespace"
+      },
+      {
+        "action": "store_true",
+        "help": "Write the modules `equiv prove` builds for the program, without building them (no theorem)",
+        "max": 0,
+        "metavar": "MODULES",
+        "min": 0,
+        "name": "modules"
+      },
+      {
+        "help": "Work directory for the checkers' artifacts",
+        "metavar": "DIR",
+        "name": "keep"
+      },
+      {
+        "action": "store_true",
+        "help": "Two ELF files: also prove that they are equal outside the replaced region (both ET_EXEC, the functions at the same address)",
+        "max": 0,
+        "metavar": "IN_PLACE",
+        "min": 0,
+        "name": "in-place"
+      },
+      {
+        "help": "A Lean module exporting `MODULE.certificate`, the proof to bind to the two ELF files (AArch64, Thumb-2; a Thumb pair without it uses the certified firmware pair)",
+        "metavar": "MODULE",
+        "name": "certificate"
+      },
+      {
+        "action": "append",
+        "help": "A hand-written region equivalence `FUNC=Module.theorem` used for FUNC in place of the checks (repeatable; docs/specification/replacement.md). For one RV64 function, `FUNC=MODULE:THEOREM` proves the statement `proof export ORIG:FUNC CAND --name NAME` wrote (`<ROOT>.NAME.Region`, the observed registers only)",
+        "metavar": "FUNC=THEOREM",
+        "name": "region-proof"
+      },
+      {
+        "help": "The Lean module name of the generated instance (`<ROOT>.<NAME>`)",
+        "metavar": "NAME",
+        "name": "name"
+      },
+      {
+        "help": "The module root of the generated modules: a dotted Lean module prefix that a `lean_lib` of the Lean project covers (default: `Generated`)",
+        "metavar": "ROOT",
+        "name": "module-root"
+      },
+      {
+        "help": "The Lean project that receives the generated modules (default: lean)",
+        "metavar": "DIR",
+        "name": "lean-dir"
+      },
+      {
+        "action": "store_true",
+        "help": "Replace existing generated modules",
+        "max": 0,
+        "metavar": "OVERWRITE",
+        "min": 0,
+        "name": "overwrite"
+      },
+      {
+        "action": "store_true",
+        "help": "Opt-in: also generate per-binary Lean scan modules under `<ROOT>.<NAME>*.Scan`",
+        "max": 0,
+        "metavar": "KERNEL_SCANS",
+        "min": 0,
+        "name": "kernel-scans"
+      },
+      {
+        "action": "append",
+        "help": "Out-of-place placement address inside `.text` (`HEX`, or `FUNC=HEX` repeatable for several functions)",
+        "metavar": "HEX | FUNC=HEX",
+        "name": "place"
+      },
+      {
+        "help": "A new segment, when no unused text holds the candidate, goes just below the lowest `PT_LOAD` and at or above `HEX`, the deployment's `vm.mmap_min_addr`. The program break stays, so heap addresses agree. Without it the segment goes above the break",
+        "metavar": "HEX",
+        "name": "low-segment"
+      },
+      {
+        "help": "AArch64 shared library (`ORIG.so:FUNCTION CAND.s[:FN]`): write the patched library to FILE, the candidate in place, in unused text (`--place HEX` to choose) or in a new segment (`--new-segment`, or when nothing else holds it), and prove it (docs/deployment.md)",
+        "metavar": "FILE",
+        "name": "patched"
+      },
+      {
+        "action": "store_true",
+        "help": "With `--patched`: place the candidate in a new segment even if unused text holds it",
+        "max": 0,
+        "metavar": "NEW_SEGMENT",
+        "min": 0,
+        "name": "new-segment"
+      },
+      {
+        "help": "The region's stack zone: bytes below the entry `sp` the candidate may leave different, followed after the region by the stack map",
+        "metavar": "STACK_ZONE",
+        "name": "stack-zone"
+      },
+      {
+        "help": "One function: annotated assembly for the original region, with the same function name as the candidate (its linked words must match the ELF region)",
+        "hidden": true,
+        "metavar": "FILE.s",
+        "name": "original-asm"
+      },
+      {
+        "help": "One function: the candidate independently linked at the original region address, with the shared ELF context",
+        "hidden": true,
+        "metavar": "FILE.elf",
+        "name": "linked-candidate"
+      },
+      {
+        "action": "store_true",
+        "help": "One function: write the modules even if a precheck of a kernel scan fails",
+        "hidden": true,
+        "max": 0,
+        "metavar": "FORCE",
+        "min": 0,
+        "name": "force"
+      },
+      {
+        "help": "One function: the registers that may differ after the region (ABI names), for the dead maps' walks",
+        "hidden": true,
+        "metavar": "REGS",
+        "name": "dead-regs"
+      },
+      {
+        "action": "append",
+        "help": "One function: a candidate indirect call edge SOURCE:ENTRY (hex), whose coverage the caller proves in Lean",
+        "hidden": true,
+        "metavar": "INDIRECT_CALLS",
+        "name": "indirect-call"
+      }
+    ]
+  },
+  "proof inspect": {
+    "about": "Report what the audit finds in a proof file: axioms, untrusted modules, violations",
+    "args": [
+      {
+        "help": "The Lean file to inspect",
+        "metavar": "FILE.lean",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "The theorem to report on",
+        "metavar": "NAME",
+        "name": "theorem",
+        "required": true
+      },
+      {
+        "help": "The Lean project (default: the installed or source-tree lean/)",
+        "metavar": "DIR",
+        "name": "lean-dir"
+      },
+      {
+        "action": "store_true",
+        "help": "Emit the report as JSON (the default)",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      }
+    ]
+  },
+  "proof replay": {
+    "about": "Check a certificate module (`safe prove --certs`) in separate Lean processes: the record, each part, then the final theorems, each compiled alone into OUTDIR",
+    "args": [
+      {
+        "help": "The certificate module (`OUT.lean.certs.lean`, written by `safe prove --certs`)",
+        "metavar": "CERTS.lean",
+        "name": "certificate",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "A new directory for the modules (`ProofRecord`, `ProofPart<i>`, `ProofReplay`) and their .olean files",
+        "metavar": "OUTDIR",
+        "name": "output",
+        "positional": true,
+        "required": true
+      },
+      {
+        "action": "store_true",
+        "help": "Write the modules without running Lean",
+        "max": 0,
+        "metavar": "EMIT_ONLY",
+        "min": 0,
+        "name": "emit-only"
+      },
+      {
+        "help": "The Lean project (default: the installed or source-tree lean/)",
+        "metavar": "DIR",
+        "name": "lean-dir"
+      },
+      {
+        "help": "Time limit for each Lean job in seconds",
+        "metavar": "SECONDS",
+        "name": "timeout"
+      },
+      {
+        "help": "Memory limit for each Lean job, e.g. 8G",
+        "metavar": "MEM",
+        "name": "mem"
+      }
+    ]
+  },
+  "safe": {
+    "about": "Memory safety of typed assembly: `check` (Rust checker), `prove` (Lean)",
+    "args": []
+  },
+  "safe cert-tables": {
+    "about": "Tooling: run LOG.lean, whose point types carry `CertMode.log k`, and print the recorded certificates per point as JSON (`{\"done\", \"tables\": {POINT|\"entry\": \".table …\"}}`)",
+    "args": [
+      {
+        "help": "The log module: types in `CertMode.log k` for point k (the entry edge 999999), and an `#eval` printing `DONE NAME …`",
+        "metavar": "LOG.lean",
+        "name": "log",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "The function the tags belong to, and its number of points",
+        "metavar": "NAME:SIZE",
+        "name": "function",
+        "required": true
+      },
+      {
+        "help": "The Lean project (default: the installed or source-tree lean/)",
+        "metavar": "DIR",
+        "name": "lean-dir"
+      }
+    ],
+    "hidden": true
+  },
+  "safe check": {
+    "about": "Run the Rust checker on typed assembly (one file, or a group linked by direct calls)",
+    "args": [
+      {
+        "action": "append",
+        "help": "Typed assembly files (`.s`; Thumb-2 also `.lean` `ISA.Armv7EM.Typed.Fn` modules). Several files are checked as one group, with direct calls resolved across them",
+        "max": 18446744073709551615,
+        "metavar": "FILE",
+        "min": 1,
+        "name": "files",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "Instruction set: riscv64, aarch64 or thumb (default: from --image or the source)",
+        "metavar": "TARGET",
+        "name": "target"
+      },
+      {
+        "help": "Loop handling: natural (loop invariants and measures) or interval",
+        "metavar": "MODE",
+        "name": "loops"
+      },
+      {
+        "help": "The linked executable the assembly must match",
+        "metavar": "LINKED.elf",
+        "name": "image"
+      },
+      {
+        "help": "Write the Lean definitions for the checked functions to this file",
+        "metavar": "OUT.lean",
+        "name": "export-lean"
+      },
+      {
+        "action": "store_true",
+        "help": "Check recorded point certificates against the linked image (writes OUT.lean.certs.lean)",
+        "max": 0,
+        "metavar": "CERTS",
+        "min": 0,
+        "name": "certs"
+      },
+      {
+        "help": "The Lean project (default: the installed or source-tree lean/)",
+        "metavar": "DIR",
+        "name": "lean-dir"
+      },
+      {
+        "action": "store_true",
+        "help": "RV64 only. Also export the functions the checker rejected (definitions only), for hand-written region proofs (`proof export`, `equiv prove --region-proof`, which call `safe check` with it)",
+        "max": 0,
+        "metavar": "EXPORT_REJECTED",
+        "min": 0,
+        "name": "export-rejected"
+      },
+      {
+        "help": "Write a JSON ledger of evidence and assumptions. Use - for stdout with the single-file checker",
+        "metavar": "FILE",
+        "name": "ledger"
+      },
+      {
+        "action": "store_true",
+        "help": "Print the abstract state at each instruction",
+        "max": 0,
+        "metavar": "STATES",
+        "min": 0,
+        "name": "states"
+      },
+      {
+        "help": "The relocatable object the assembly must match",
+        "metavar": "FILE.o",
+        "name": "object"
+      },
+      {
+        "help": "Write the checker's facts as JSON to this file",
+        "metavar": "FILE",
+        "name": "export-json"
+      }
+    ]
+  },
+  "safe prove": {
+    "about": "Prove memory safety in Lean; exits 0 only when every requested theorem is established",
+    "args": [
+      {
+        "action": "append",
+        "help": "Typed assembly files; without --image, `FILE.s[:F1,F2]` selects functions",
+        "max": 18446744073709551615,
+        "metavar": "FILE",
+        "min": 1,
+        "name": "files",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "Instruction set: riscv64, aarch64 or thumb (default: from --image or the source)",
+        "metavar": "TARGET",
+        "name": "target"
+      },
+      {
+        "help": "Loop handling: natural (loop invariants and measures) or interval",
+        "metavar": "MODE",
+        "name": "loops"
+      },
+      {
+        "help": "The linked executable the assembly must match",
+        "metavar": "LINKED.elf",
+        "name": "image"
+      },
+      {
+        "help": "Write the Lean definitions for the checked functions to this file",
+        "metavar": "OUT.lean",
+        "name": "export-lean"
+      },
+      {
+        "action": "store_true",
+        "help": "Check recorded point certificates against the linked image (writes OUT.lean.certs.lean)",
+        "max": 0,
+        "metavar": "CERTS",
+        "min": 0,
+        "name": "certs"
+      },
+      {
+        "help": "The Lean project (default: the installed or source-tree lean/)",
+        "metavar": "DIR",
+        "name": "lean-dir"
+      },
+      {
+        "action": "store_true",
+        "help": "RV64 only. Also export the functions the checker rejected (definitions only), for hand-written region proofs (`proof export`, `equiv prove --region-proof`, which call `safe check` with it)",
+        "max": 0,
+        "metavar": "EXPORT_REJECTED",
+        "min": 0,
+        "name": "export-rejected"
+      },
+      {
+        "help": "Write a JSON ledger of evidence and assumptions. Use - for stdout with the single-file checker",
+        "metavar": "FILE",
+        "name": "ledger"
+      },
+      {
+        "action": "store_true",
+        "help": "Print the abstract state at each instruction",
+        "max": 0,
+        "metavar": "STATES",
+        "min": 0,
+        "name": "states"
+      },
+      {
+        "help": "The relocatable object the assembly must match",
+        "metavar": "FILE.o",
+        "name": "object"
+      },
+      {
+        "help": "Write the checker's facts as JSON to this file",
+        "metavar": "FILE",
+        "name": "export-json"
+      },
+      {
+        "help": "Without --image: append one JSON line per function to this file",
+        "metavar": "FILE",
+        "name": "out"
+      },
+      {
+        "help": "Without --image: rebuild the ledger from an existing JSON Lines file (needs --ledger)",
+        "metavar": "FILE",
+        "name": "ledger-from"
+      },
+      {
+        "help": "Memory limit per Lean job, e.g. 4G (KERNEL_MEM)",
+        "metavar": "MEM",
+        "name": "mem"
+      },
+      {
+        "help": "Time limit per Lean job in seconds (KERNEL_TIMEOUT)",
+        "metavar": "SECONDS",
+        "name": "timeout"
+      },
+      {
+        "help": "Without --image: directory for Lean logs (KERNEL_LOGDIR)",
+        "metavar": "DIR",
+        "name": "log-dir"
+      }
+    ]
+  },
+  "typed": {
+    "about": "Tie typed-assembly text to compiled code: `skeleton`, `annotate`, `verify-text`",
+    "args": []
+  },
+  "typed annotate": {
+    "about": "Insert `#:` annotation lines into a skeleton from a spec file",
+    "args": [
+      {
+        "help": "The skeleton (`nocompiler typed skeleton`)",
+        "metavar": "SKELETON",
+        "name": "skeleton",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "The spec file (`.ann`)",
+        "metavar": "SPEC",
+        "name": "spec",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "Write to FILE instead of stdout",
+        "metavar": "FILE",
+        "name": "output",
+        "short": "o"
+      }
+    ]
+  },
+  "typed image-proof": {
+    "about": "Generate Lean step lemmas for an executable address range of a linked ELF",
+    "args": [
+      {
+        "help": "Little-endian RV64 or AArch64 executable",
+        "metavar": "ELF",
+        "name": "elf",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "First instruction's link-time virtual address",
+        "metavar": "START",
+        "name": "start",
+        "required": true
+      },
+      {
+        "help": "Exclusive end address",
+        "metavar": "END",
+        "name": "end",
+        "required": true
+      },
+      {
+        "help": "Lean namespace for the generated declarations",
+        "metavar": "NAMESPACE",
+        "name": "namespace"
+      },
+      {
+        "help": "Write the generated Lean module to this file",
+        "metavar": "OUTPUT",
+        "name": "output",
+        "short": "o"
+      }
+    ]
+  },
+  "typed skeleton": {
+    "about": "Write one function of a relocatable object as assembly that re-assembles to the same bytes",
+    "args": [
+      {
+        "help": "The relocatable object, as the compiler wrote it (with -ffunction-sections)",
+        "metavar": "OBJECT",
+        "name": "object",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "The function's symbol",
+        "metavar": "SYM",
+        "name": "function",
+        "required": true
+      },
+      {
+        "choices": [
+          "riscv64",
+          "aarch64"
+        ],
+        "help": "The instruction set (default: the object's e_machine)",
+        "metavar": "ARCH",
+        "name": "target"
+      },
+      {
+        "help": "Write to FILE instead of stdout",
+        "metavar": "FILE",
+        "name": "output",
+        "short": "o"
+      }
+    ]
+  },
+  "typed verify-text": {
+    "about": "Check that an annotated file is exactly a function of an object",
+    "args": [
+      {
+        "help": "The annotated assembly file",
+        "metavar": "FILE",
+        "name": "file",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "The relocatable object it was made from",
+        "metavar": "OBJECT",
+        "name": "object",
+        "positional": true,
+        "required": true
+      },
+      {
+        "help": "The function's symbol (default: the file's first `.globl`)",
+        "metavar": "SYM",
+        "name": "function"
+      },
+      {
+        "help": "The spec the file was annotated from: the file must be exactly the annotated skeleton",
+        "metavar": "SPEC",
+        "name": "ann"
+      },
+      {
+        "choices": [
+          "riscv64",
+          "aarch64"
+        ],
+        "help": "The instruction set (default: the object's e_machine)",
+        "metavar": "ARCH",
+        "name": "target"
+      },
+      {
+        "action": "store_true",
+        "help": "Print the result and differences as JSON",
+        "max": 0,
+        "metavar": "JSON",
+        "min": 0,
+        "name": "json"
+      }
+    ]
+  }
+}

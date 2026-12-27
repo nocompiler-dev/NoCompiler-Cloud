@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "nocompiler-cloud"
 version = "0.1.0"
-description = "Python CLI for remote NoCompiler equivalence proofs"
+description = "Python CLI for remote NoCompiler verification"
 readme = "README.md"
 license = {file = "LICENSE"}
 requires-python = ">=3.10"
@@ -20,4 +20,4 @@ nocompiler-cloud = "nocompiler_cloud:main"
 packages = ["nocompiler_cloud"]
 
 [tool.setuptools.package-data]
-nocompiler_cloud = ["examples/*/*.s", "examples/*/example.json"]
+nocompiler_cloud = ["options.json", "examples/*/*.s", "examples/*/example.json"]

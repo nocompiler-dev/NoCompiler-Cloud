@@ -48,3 +48,17 @@ The PyPI Trusted Publisher must match `nocompiler-dev/NoCompiler-Cloud`,
 `publish.yml` and the `pypi` GitHub environment. Only the release job can write
 repository contents. Only the publish job requests an OIDC token.
 Restrict the environment to tags matching `v*` in repository settings.
+
+## Refresh proof options
+
+Run `tools/export-options.sh /path/to/NoCompiler` with Rust and a local clone
+containing the worker revision. The script builds the Clap exporter in a temporary
+source tree. Review and commit `nocompiler_cloud/options.json` with the CLI.
+The exporter records the entire command tree, including hidden commands.
+Set NOCOMPILER_REV=HEAD to compare another checkout. The compatibility workflow
+compares against upstream main on pushes, pull requests and weekly.
+
+Review new fields, file roles and limits in nocompiler_cloud/protocol.py.
+The tests require the argument shapes to match every public verification command
+except proof bind. Sync the reviewed protocol with the worker before release.
+Rust is only needed to regenerate the schema.

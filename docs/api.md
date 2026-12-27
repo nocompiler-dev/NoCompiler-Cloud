@@ -60,5 +60,74 @@ A checker verdict alone cannot establish a Lean theorem. The ZIP includes the re
 and generated Lean, JSON and text files when available. Treat output as untrusted
 data. Do not execute downloaded files automatically.
 
-The beta accepts assembly and ELF inputs for automatic proofs. Handwritten Lean,
-user certificates and AI optimization are outside its scope.
+## Extended verification commands (unreleased)
+
+These commands need the updated service and client. The published 0.1.0 client
+uses the two-file request above. Cloud always enables kernel-only mode.
+
+```bash
+nocompiler-cloud equiv check original.s candidate.s --strategy path --outs a0
+nocompiler-cloud equiv prove original.s candidate.s --cert proof.rel --lemmas rules.lem
+nocompiler-cloud safe check typed.s --target riscv64
+nocompiler-cloud proof export original.elf:matmul candidate.s -o obligation.lean
+nocompiler-cloud proof check solution.lean --theorem My.proof --for original.elf:matmul --candidate candidate.s
+```
+
+| Group | Operations |
+| --- | --- |
+| equiv | check, prove |
+| equiv cert | convert, explain, explore, infer, pack, queries, refute, relocate, replay |
+| equiv object | inspect, patch |
+| safe | check, prove |
+| proof | export, check, inspect, replay |
+| typed | annotate, image-proof, skeleton, verify-text |
+| archive-check | compare archives and firmware |
+
+Use command help for option names and aliases. The client uploads explicit input
+paths, preserves selectors and maps generated files to new local paths. Files
+referenced inside source code or plans are not uploaded automatically. Use a new
+directory for `--keep` or a .zip path to retain the whole bundle. Use
+`--no-wait` with `download` to retrieve the ZIP later. Generated Lean modules
+from proof export go into a new Generated/ directory by default. Use -o to request a single file. The worker forwards the
+CLI's stdout, stderr and exit code. The client prints the job ID on stderr.
+
+### Limits and trust
+
+- The service excludes hidden commands and options, analyze, compile, completions,
+  manpage and proof bind. Binding requires an independently trusted compiled proof directory.
+- The image controls `--lean-dir` and `--module-root`. Preinstalled modules for
+  `--certificate`, `--region-proof` and `--hand-witnesses`, verifier-owned
+  `--expect` files and local replay directories for `--recheck` are unavailable.
+  The positional certificate of proof replay is an uploaded file.
+- `--contract` and `--annotations` require operator-approved digests. A mismatch
+  or missing approval returns HTTP 403. Raw parenthesized Lean terms in `--pre`
+  are disabled. Use certificate expressions.
+- Check the theorem and assumptions. A successful standalone proof check can
+  establish a theorem unrelated to your program. Use `--for` for program binding.
+- Up to 16 files totaling 64 MiB per job, 16 MiB each. Accepted suffixes are
+  .s, .elf, .so, .a, .o, .rel, .lem, .lean, .cert, .json, .jsonl, .ann, .txt,
+  .toml and .bin. Use at most 16 values per repeated field and 2,048 characters
+  per value. The JSON request limit is 16 KiB. The Lean memory limit is at most
+  4G. Each output stream is limited to 1 MiB, the serialized result to 2 MiB
+  and generated files to 32 MiB.
+
+### Extended request
+
+POST to `/v1/jobs` with a dotted operation, an integer timeout in seconds and
+an arguments object. Use the Clap field names, including hyphens. Values are
+strings, arrays for repeated fields and true for switches and output requests.
+Use upload IDs in place of input filenames. Never send local output paths.
+
+```json
+{
+  "operation": "equiv.prove",
+  "timeout": 1800,
+  "arguments": {
+    "orig": "original-upload-id",
+    "cand": "candidate-upload-id",
+    "strategy": "path",
+    "pre": ["a0 <u 8"],
+    "keep": true
+  }
+}
+```

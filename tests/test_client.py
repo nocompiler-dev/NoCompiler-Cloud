@@ -15,7 +15,10 @@ def test_upload_no_token(monkeypatch, tmp_path):
     assert "Authorization" not in transfer.call_args.args[3]
 
 
-def test_cli_returns_upstream_exit(monkeypatch, capsys):
+def test_cli_returns_upstream_exit(monkeypatch, capsys, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    for name in ("a.s", "b.s"):
+        (tmp_path / name).write_text("ret")
     import sys
 
     monkeypatch.setattr(
@@ -36,3 +39,55 @@ def test_cli_returns_upstream_exit(monkeypatch, capsys):
     )
     assert cli.main() == 1
     assert json.loads(capsys.readouterr().out) == report
+
+
+def test_proof_options(monkeypatch, tmp_path):
+    monkeypatch.chdir(tmp_path)
+    for name in ("left.s", "right.s"):
+        (tmp_path / name).write_text("ret")
+    import sys
+
+    import pytest
+
+    args = ["nocompiler-cloud", "equiv", "prove", "left.s", "right.s", "--no-wait"]
+    submit = Mock(return_value={"id": "job"})
+    monkeypatch.setattr(cli, "api", submit)
+    upload = Mock(return_value="file")
+    monkeypatch.setattr(cli, "upload", upload)
+    monkeypatch.setattr(
+        sys,
+        "argv",
+        args
+        + [
+            "--strategy",
+            "path",
+            "--pre",
+            "a0 <u 8",
+            "--pre",
+            "a1 <u 9",
+            "--kernel-only",
+            "--outs",
+            "",
+        ],
+    )
+    assert cli.main() == 0
+    body = submit.call_args.args[1]
+    assert body["arguments"] == {
+        "orig": "file",
+        "cand": "file",
+        "strategy": "path",
+        "pre": ["a0 <u 8", "a1 <u 9"],
+        "outs": "",
+    }
+    assert body["proof_mode"] == "kernel"
+    upload.reset_mock()
+    for flags in [
+        ["--pre", " (raw)"],
+        ["--fp32"],
+        ["--timeout", "1"],
+        ["--strategy", "invalid"],
+    ]:
+        monkeypatch.setattr(sys, "argv", args + flags)
+        with pytest.raises(SystemExit):
+            cli.run()
+    upload.assert_not_called()

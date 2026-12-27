@@ -13,7 +13,8 @@ from urllib.error import HTTPError
 from urllib.parse import urlsplit
 from urllib.request import HTTPRedirectHandler, Request, build_opener
 
-from . import samples
+from . import artifacts, samples
+from . import commands as verification
 
 
 class NoRedirect(HTTPRedirectHandler):
@@ -26,7 +27,10 @@ def request(url, method="GET", data=None, headers=None):
         raise ValueError("HTTPS required")
     req = Request(url, data, headers or {}, method=method)
     with build_opener(NoRedirect).open(req, timeout=60) as response:
-        return response.read()
+        data = response.read(40 * 1024**2 + 1)
+        if len(data) > 40 * 1024**2:
+            raise ValueError("Download too large")
+        return data
 
 
 def api(path, body=None, method="GET"):
@@ -66,16 +70,11 @@ def run():
     example.add_argument(
         "--output", type=Path, help="New directory (defaults to example name)"
     )
-    prove = (
-        commands.add_parser("equiv").add_subparsers(required=True).add_parser("prove")
+    parser.allow_abbrev = False
+    parser.add_argument(
+        "--kernel-only", action="store_true", help="Always enabled on Cloud"
     )
-    prove.add_argument("original", type=Path)
-    prove.add_argument("candidate", type=Path)
-    prove.add_argument("--function")
-    prove.add_argument("--target", choices=["riscv64", "aarch64", "thumb"])
-    prove.add_argument("--timeout", type=int, default=1800)
-    prove.add_argument("--keep", type=Path)
-    prove.add_argument("--no-wait", action="store_true")
+    verification.register(commands)
     for action in ["status", "cancel", "download"]:
         cmd = commands.add_parser(action)
         cmd.add_argument("id", type=uuid.UUID)
@@ -100,18 +99,12 @@ def run():
         except OSError as exc:
             example.error(str(exc))
         return 0
-    if args.command == "equiv":
-        job = api(
-            "jobs",
-            {
-                "operation": "equiv.prove",
-                "original": upload(args.original),
-                "candidate": upload(args.candidate),
-                "target": args.target,
-                "function": args.function,
-                "timeout": args.timeout,
-            },
-        )
+    if hasattr(args, "operation"):
+        try:
+            body, outputs = verification.prepare(args, upload)
+        except ValueError as exc:
+            parser.error(str(exc))
+        job = api("jobs", body)
         path = "jobs/" + job["id"]
         print("Job", job["id"], file=sys.stderr)
         if not args.no_wait:
@@ -121,9 +114,13 @@ def run():
             if job["state"] != "completed":
                 print(json.dumps(job), file=sys.stderr)
                 return 6
-            if args.keep:
-                download(path, args.keep)
-            print(json.dumps(job["report"]))
+            if "stdout" in job:
+                sys.stdout.write(job["stdout"])
+                sys.stderr.write(job.get("stderr", ""))
+            else:
+                print(json.dumps(job["report"]))
+            if outputs:
+                artifacts.save(request(api(path + "/artifacts")["url"]), outputs)
             return job["exit_code"]
     else:
         path = "jobs/" + str(args.id)
