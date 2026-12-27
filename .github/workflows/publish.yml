@@ -1,12 +1,8 @@
 name: Publish to PyPI
 
 on:
-  release:
-    types: [published]
-  workflow_dispatch:
   push:
-    branches: [main]
-    paths: [.github/workflows/publish.yml]
+    tags: ['v-publish-0.1.0']
 
 permissions: {}
 
@@ -18,22 +14,26 @@ jobs:
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
+          ref: a74f4b9e1bd16eac4ad464d723f67576ebb8bc30 # original v0.1.0
           persist-credentials: false
       - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0 # v7.1.0
         with:
           python-version: '3.12'
       - name: Check release tag against project version
-        if: github.event_name == 'release'
+        if: github.event_name == 'push'
         env:
-          RELEASE_TAG: ${{ github.event.release.tag_name }}
+          RELEASE_TAG: v0.1.0
         run: |
           python - <<'PY'
           import os
+          import re
           import tomllib
           from pathlib import Path
 
           project = tomllib.loads(Path("pyproject.toml").read_text())["project"]
           expected = "v" + project["version"]
+          if not re.fullmatch(r"v[0-9]+[.][0-9]+[.][0-9]+", expected):
+              raise SystemExit("Only stable vX.Y.Z releases are supported")
           if os.environ["RELEASE_TAG"] != expected:
               raise SystemExit(f"Expected release tag {expected}")
           PY
@@ -57,14 +57,46 @@ jobs:
           if-no-files-found: error
           retention-days: 7
 
-  publish:
+  release:
     needs: build
     if: >-
       github.repository == 'nocompiler-dev/NoCompiler-Cloud' &&
-      github.event_name == 'release' &&
-      github.event.action == 'published' &&
-      !github.event.release.prerelease &&
-      startsWith(github.ref, 'refs/tags/v')
+      github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Create GitHub Release for the tested tag
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          RELEASE_TAG: v0.1.0
+        run: |
+          if gh release view "$RELEASE_TAG" --json isDraft --jq .isDraft | grep -qx false; then
+            echo "Release already published for $RELEASE_TAG"
+            exit 0
+          fi
+          cat > notes.md <<'NOTES'
+          The first release of the NoCompiler Cloud CLI brings remote Lean 4 equivalence proofs to Python 3.10+ users. You can generate examples offline. Remote verification requires a beta invitation.
+
+          ## Try it
+
+          ```bash
+          python -m pip install nocompiler-cloud==0.1.0
+          nocompiler-cloud example riscv64-toy
+          nocompiler-cloud example aarch64-toy
+          ```
+
+          Each example creates a pair of assembly files and prints the verification command. With your API URL and token configured, use `equiv prove` to compare assembly or ELF inputs, get the NoCompiler JSON report and save proof artifacts with `--keep`.
+
+          For asynchronous jobs, use `--no-wait`, then `status`, `download` or `cancel` with the job ID.
+
+          [Quick start](https://github.com/nocompiler-dev/NoCompiler-Cloud/blob/v0.1.0/README.md) · [API and job management](https://github.com/nocompiler-dev/NoCompiler-Cloud/blob/v0.1.0/docs/api.md)
+          NOTES
+          gh release create "$RELEASE_TAG" --verify-tag --title "NoCompiler Cloud $RELEASE_TAG" --notes-file notes.md
+
+  publish:
+    needs: release
     runs-on: ubuntu-latest
     environment:
       name: pypi
