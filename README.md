@@ -1,1 +1,30 @@
-# NoCompiler-Cloud
+# NoCompiler Cloud
+
+Run [NoCompiler](https://github.com/nocompiler-dev/NoCompiler) equivalence proofs
+remotely with Lean 4. Cloud verification requires a beta invitation.
+You don't need AWS credentials or a local Lean installation.
+
+## Quick start
+
+With Python 3.10+ and Git, install the client and generate an offline example.
+
+```bash
+python -m pip install git+https://github.com/nocompiler-dev/NoCompiler-Cloud.git
+nocompiler-cloud example riscv64-toy
+```
+
+Use `aarch64-toy` for AArch64 or run `nocompiler-cloud example` to list all examples.
+To verify the RV64 example, use the API URL and token from your invitation.
+
+```bash
+export NOCOMPILER_API_URL='https://your-api.example'
+read -rs -p 'API token ' NOCOMPILER_API_TOKEN
+export NOCOMPILER_API_TOKEN
+cd riscv64-toy
+nocompiler-cloud equiv prove original.s candidate.s --target riscv64 --keep proof.zip
+```
+
+The CLI prints the JSON result and saves the report and available proof files
+in `proof.zip`. Check `status` for the verdict and `scope` for what the proof covers.
+
+[API and job management](docs/api.md) · [Contributing](CONTRIBUTING.md)

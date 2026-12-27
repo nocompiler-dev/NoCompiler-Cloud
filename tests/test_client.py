@@ -1,0 +1,38 @@
+import json
+from unittest.mock import Mock
+
+import nocompiler_cloud as cli
+
+
+def test_upload_no_token(monkeypatch, tmp_path):
+    monkeypatch.setenv("NOCOMPILER_API_URL", "https://api.example")
+    monkeypatch.setenv("NOCOMPILER_API_TOKEN", "private")
+    path = tmp_path / "file.s"
+    path.write_bytes(b"abc")
+    transfer = Mock(side_effect=[b'{"url":"https://s3.example","id":"abc"}', b""])
+    monkeypatch.setattr(cli, "request", transfer)
+    assert cli.upload(path) == "abc"
+    assert "Authorization" not in transfer.call_args.args[3]
+
+
+def test_cli_returns_upstream_exit(monkeypatch, capsys):
+    import sys
+
+    monkeypatch.setattr(
+        sys, "argv", ["nocompiler-cloud", "equiv", "prove", "a.s", "b.s"]
+    )
+    monkeypatch.setattr(cli, "upload", lambda path: path.stem)
+    monkeypatch.setattr(cli.time, "sleep", lambda _: None)
+    report = {"status": "not-established", "remaining_obligations": ["open"]}
+    monkeypatch.setattr(
+        cli,
+        "api",
+        Mock(
+            side_effect=[
+                {"id": "job", "state": "submitted"},
+                {"state": "completed", "report": report, "exit_code": 1},
+            ]
+        ),
+    )
+    assert cli.main() == 1
+    assert json.loads(capsys.readouterr().out) == report

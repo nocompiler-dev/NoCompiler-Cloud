@@ -1,0 +1,23 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "nocompiler-cloud"
+version = "0.1.0"
+description = "Python CLI for remote NoCompiler equivalence proofs"
+readme = "README.md"
+license = {file = "LICENSE"}
+requires-python = ">=3.10"
+
+[project.urls]
+Repository = "https://github.com/nocompiler-dev/NoCompiler-Cloud"
+
+[project.scripts]
+nocompiler-cloud = "nocompiler_cloud:main"
+
+[tool.setuptools]
+packages = ["nocompiler_cloud"]
+
+[tool.setuptools.package-data]
+nocompiler_cloud = ["examples/*/*.s", "examples/*/example.json"]

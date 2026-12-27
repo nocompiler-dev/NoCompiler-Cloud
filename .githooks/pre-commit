@@ -1,0 +1,7 @@
+#!/bin/sh
+set -eu
+if ! command -v gitleaks >/dev/null; then
+    echo 'Install Gitleaks v8 to commit in this repository.' >&2
+    exit 1
+fi
+exec gitleaks protect --staged --redact --no-banner --config .gitleaks.toml

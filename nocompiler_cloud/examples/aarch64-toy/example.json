@@ -1,0 +1,4 @@
+{
+  "target": "aarch64",
+  "description": "Multiply by 9 by combining a left shift and an addition in one instruction."
+}

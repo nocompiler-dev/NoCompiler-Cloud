@@ -1,0 +1,14 @@
+title = "NoCompiler Cloud"
+
+[extend]
+useDefault = true
+
+[[rules]]
+id = "nocompiler-cloud-token"
+description = "NoCompiler Cloud bearer token"
+regex = '''nc_[A-Za-z0-9_-]{43}'''
+
+[[rules]]
+id = "aws-presigned-url"
+description = "AWS presigned URL signature"
+regex = '''(?i)x-amz-signature=[0-9a-f]{64}'''

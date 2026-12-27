@@ -1,0 +1,4 @@
+{
+  "target": "riscv64",
+  "description": "Replace multiplication by 8 with a left shift by three bits."
+}
