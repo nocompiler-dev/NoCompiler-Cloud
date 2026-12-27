@@ -6,10 +6,10 @@ You don't need AWS credentials or a local Lean installation.
 
 ## Quick start
 
-With Python 3.10+ and Git, install the client and generate an offline example.
+With Python 3.10+, install the [client from PyPI](https://pypi.org/project/nocompiler-cloud/) and generate an offline example.
 
 ```bash
-python -m pip install git+https://github.com/nocompiler-dev/NoCompiler-Cloud.git
+python -m pip install nocompiler-cloud
 nocompiler-cloud example riscv64-toy
 ```
 
