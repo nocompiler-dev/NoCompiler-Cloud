@@ -4,7 +4,7 @@ Run [NoCompiler](https://github.com/nocompiler-dev/NoCompiler) equivalence proof
 remotely with Lean 4. Cloud verification requires a beta invitation.
 You don't need AWS credentials or a local Lean installation.
 
-## Quick start
+## 1. Install
 
 With Python 3.10+, install the [client from PyPI](https://pypi.org/project/nocompiler-cloud/) and generate an offline example.
 
@@ -12,6 +12,8 @@ With Python 3.10+, install the [client from PyPI](https://pypi.org/project/nocom
 python -m pip install nocompiler-cloud
 nocompiler-cloud example riscv64-toy
 ```
+
+## 2. Quick start
 
 Use `aarch64-toy` for AArch64 or run `nocompiler-cloud example` to list all examples.
 To verify the RV64 example, replace `INVITATION_ONLY` with the token from your invitation.
@@ -29,7 +31,7 @@ in `proof.zip`. Check `status` for the verdict and `scope` for what the proof co
 
 The CLI uses `https://api.nocompiler.dev` by default. Set `NOCOMPILER_API_URL` only to use a different trusted API. Your token is sent to that endpoint.
 
-## Start preparation early
+## 3. Start preparation early
 
 The first verification can take several minutes. After setting the token, run these commands while working on your candidate.
 
@@ -40,5 +42,7 @@ nocompiler-cloud session status
 
 Warmup runs in the background and uses one job from your quota when started.
 Submit verification normally, or use `session warmup --wait` to wait for readiness.
+
+## 4. Documentation
 
 [API and job management](docs/api.md) · [Contributing](CONTRIBUTING.md)
