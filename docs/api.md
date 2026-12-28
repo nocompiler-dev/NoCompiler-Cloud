@@ -8,11 +8,38 @@ Each input can be up to 16 MiB. Job results are available for seven days.
 
 | Method | Path | Response |
 | --- | --- | --- |
+| POST | `/v1/session/warmup` | Start or reuse preparation for the authenticated owner |
+| GET | `/v1/session` | Last known session state |
 | POST | `/v1/artifacts` | ID and a signed S3 PUT for one exact size and SHA-256 |
 | POST | `/v1/jobs` | Asynchronous job ID |
 | GET | `/v1/jobs/{id}` | State, input hashes, report and exit code when complete |
 | GET | `/v1/jobs/{id}/artifacts` | Short-lived signed ZIP download |
 | DELETE | `/v1/jobs/{id}` | Cancellation request |
+
+## Prepare a session (0.2.2)
+
+Send an empty JSON object `{}` to the warmup endpoint. A new request returns
+HTTP 202 and `{"state":"warming"}`. Duplicate requests return HTTP 200 with
+the current state. Every new warmup runs a fixed RISC-V check and reserves
+one job and 600 seconds of compute quota. It uses no local inputs.
+Your verification requests queue behind preparation in the same session.
+
+`nocompiler-cloud session warmup` returns immediately. Use `--wait` to
+poll for up to one hour. It exits with code 6 if readiness cannot be confirmed.
+`nocompiler-cloud session status` reads the state without starting or extending
+a session. Both commands output JSON.
+
+| State | Meaning |
+| --- | --- |
+| unprepared | No recent completion recorded, or the session may have expired |
+| warming | Preparation is queued or running |
+| ready | The preparation check succeeded or a verification completed recently |
+| busy | A verification is in progress |
+| failed | Preparation failed. Run warmup again to retry. |
+
+Readiness is an estimate. AgentCore can replace a session or reclaim cached
+files. The idle timeout is two hours and maximum lifetime is eight hours.
+A cold verification still prepares automatically if you skip warmup.
 
 ## Upload both files
 

@@ -27,4 +27,17 @@ nocompiler-cloud equiv prove original.s candidate.s --target riscv64 --keep proo
 The CLI prints the JSON result and saves the report and available proof files
 in `proof.zip`. Check `status` for the verdict and `scope` for what the proof covers.
 
+## Start preparation early
+
+The first verification can take several minutes. After setting the API URL
+and token, run these commands while working on your candidate.
+
+```bash
+nocompiler-cloud session warmup
+nocompiler-cloud session status
+```
+
+Warmup runs in the background and uses one job from your quota when started.
+Submit verification normally, or use `session warmup --wait` to wait for readiness.
+
 [API and job management](docs/api.md) · [Contributing](CONTRIBUTING.md)

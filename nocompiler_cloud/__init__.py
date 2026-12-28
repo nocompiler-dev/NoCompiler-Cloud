@@ -82,7 +82,34 @@ def run():
         cmd.add_argument("id", type=uuid.UUID)
         if action == "download":
             cmd.add_argument("output", type=Path)
+    session = commands.add_parser(
+        "session", help="Prepare or inspect your remote verification session"
+    )
+    actions = session.add_subparsers(required=True, dest="action")
+    warmup = actions.add_parser("warmup", help="Prepare the session asynchronously")
+    warmup.add_argument(
+        "--wait", action="store_true", help="Wait for readiness for up to one hour"
+    )
+    actions.add_parser(
+        "status", help="Read the last known session state without starting it"
+    )
     args = parser.parse_args()
+    if args.command == "session":
+        if args.action == "status":
+            print(json.dumps(api("session")))
+            return 0
+        result = api("session/warmup", {})
+        if args.wait:
+            deadline = time.monotonic() + 3600
+            while (
+                result["state"] in ("warming", "busy") and time.monotonic() < deadline
+            ):
+                time.sleep(5)
+                result = api("session")
+        print(json.dumps(result))
+        if args.wait and result["state"] != "ready":
+            return 6
+        return 0 if result["state"] in ("warming", "busy", "ready") else 6
     if args.command == "example":
         if args.output and not args.name:
             example.error("--output requires an example name")

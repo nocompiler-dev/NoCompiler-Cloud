@@ -113,3 +113,41 @@ def test_mode_on_simple_and_extended_jobs(monkeypatch, tmp_path):
             body = submit.call_args.args[1]
             assert ("arguments" in body) == bool(extra)
             assert body["proof_mode"] == ("kernel" if pos is not None else "native")
+
+
+def test_session_commands(monkeypatch, capsys):
+    import sys
+    from unittest.mock import call
+
+    sleep = Mock()
+    monkeypatch.setattr(cli.time, "sleep", sleep)
+
+    def run(*args):
+        monkeypatch.setattr(sys, "argv", ["nocompiler-cloud", "session", *args])
+        return cli.run()
+
+    api = Mock(
+        side_effect=[
+            {"state": s}
+            for s in (
+                "unprepared",
+                "warming",
+                "warming",
+                "busy",
+                "ready",
+                "warming",
+                "failed",
+            )
+        ]
+    )
+    monkeypatch.setattr(cli, "api", api)
+    assert run("status") == 0
+    assert run("warmup") == 0
+    sleep.assert_not_called()
+    assert api.call_args_list == [call("session"), call("session/warmup", {})]
+    assert run("warmup", "--wait") == 0
+    assert run("warmup", "--wait") == 6
+    assert sleep.call_count == 3
+    assert [
+        json.loads(line)["state"] for line in capsys.readouterr().out.splitlines()
+    ] == ["unprepared", "warming", "ready", "failed"]
