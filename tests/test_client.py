@@ -151,3 +151,15 @@ def test_session_commands(monkeypatch, capsys):
     assert [
         json.loads(line)["state"] for line in capsys.readouterr().out.splitlines()
     ] == ["unprepared", "warming", "ready", "failed"]
+
+
+def test_default_api_url_and_override(monkeypatch):
+    monkeypatch.delenv("NOCOMPILER_API_URL", raising=False)
+    monkeypatch.setenv("NOCOMPILER_API_TOKEN", "test")
+    request = Mock(return_value=b"{}")
+    monkeypatch.setattr(cli, "request", request)
+    cli.api("session")
+    assert request.call_args.args[0] == "https://api.nocompiler.dev/v1/session"
+    monkeypatch.setenv("NOCOMPILER_API_URL", "https://api.example/")
+    cli.api("session")
+    assert request.call_args.args[0] == "https://api.example/v1/session"

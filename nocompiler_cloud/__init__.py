@@ -34,7 +34,9 @@ def request(url, method="GET", data=None, headers=None):
 
 
 def api(path, body=None, method="GET"):
-    endpoint = os.environ["NOCOMPILER_API_URL"].rstrip("/")
+    endpoint = os.environ.get(
+        "NOCOMPILER_API_URL", "https://api.nocompiler.dev"
+    ).rstrip("/")
     headers = {"Authorization": "Bearer " + os.environ["NOCOMPILER_API_TOKEN"]}
     data = None
     if body is not None:

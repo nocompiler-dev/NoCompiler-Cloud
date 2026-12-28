@@ -14,10 +14,9 @@ nocompiler-cloud example riscv64-toy
 ```
 
 Use `aarch64-toy` for AArch64 or run `nocompiler-cloud example` to list all examples.
-To verify the RV64 example, use the API URL and token from your invitation.
+To verify the RV64 example, use the token from your invitation.
 
 ```bash
-export NOCOMPILER_API_URL='https://your-api.example'
 read -rs -p 'API token ' NOCOMPILER_API_TOKEN
 export NOCOMPILER_API_TOKEN
 cd riscv64-toy
@@ -27,10 +26,11 @@ nocompiler-cloud equiv prove original.s candidate.s --target riscv64 --keep proo
 The CLI prints the JSON result and saves the report and available proof files
 in `proof.zip`. Check `status` for the verdict and `scope` for what the proof covers.
 
+The CLI uses `https://api.nocompiler.dev` by default. Set `NOCOMPILER_API_URL` only to use a different trusted API. Your token is sent to that endpoint.
+
 ## Start preparation early
 
-The first verification can take several minutes. After setting the API URL
-and token, run these commands while working on your candidate.
+The first verification can take several minutes. After setting the token, run these commands while working on your candidate.
 
 ```bash
 nocompiler-cloud session warmup
