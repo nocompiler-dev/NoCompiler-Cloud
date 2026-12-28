@@ -14,14 +14,15 @@ nocompiler-cloud example riscv64-toy
 ```
 
 Use `aarch64-toy` for AArch64 or run `nocompiler-cloud example` to list all examples.
-To verify the RV64 example, use the token from your invitation.
+To verify the RV64 example, replace `INVITATION_ONLY` with the token from your invitation.
 
 ```bash
-read -rs -p 'API token ' NOCOMPILER_API_TOKEN
-export NOCOMPILER_API_TOKEN
+export NOCOMPILER_API_TOKEN='INVITATION_ONLY'
 cd riscv64-toy
 nocompiler-cloud equiv prove original.s candidate.s --target riscv64 --keep proof.zip
 ```
+
+To keep your token out of Bash history, use `read -rs -p 'API token ' NOCOMPILER_API_TOKEN && export NOCOMPILER_API_TOKEN` instead of the first line.
 
 The CLI prints the JSON result and saves the report and available proof files
 in `proof.zip`. Check `status` for the verdict and `scope` for what the proof covers.
