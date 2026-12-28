@@ -109,7 +109,9 @@ def parse(tmp_path, monkeypatch):
 def test_round_trip(parse, cmd, expected):
     body, _ = commands.prepare(parse(cmd), lambda path: "id-" + path.name)
     argv = protocol.invocation(body["operation"], body["arguments"], str, str)
-    assert set(expected + ["--kernel-only"]) <= set(argv)
+    assert body["proof_mode"] == "native"
+    assert "--kernel-only" not in argv
+    assert set(expected) <= set(argv)
 
 
 @pytest.mark.parametrize(

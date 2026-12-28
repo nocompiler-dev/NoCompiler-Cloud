@@ -72,7 +72,9 @@ def run():
     )
     parser.allow_abbrev = False
     parser.add_argument(
-        "--kernel-only", action="store_true", help="Always enabled on Cloud"
+        "--kernel-only",
+        action="store_true",
+        help="Use kernel reduction for proofs (default: native)",
     )
     verification.register(commands)
     for action in ["status", "cancel", "download"]:

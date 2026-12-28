@@ -286,12 +286,16 @@ def validate(op, args):
         raise ValueError("--for and --candidate must be used together")
 
 
-def invocation(op, arguments, resolve, output):
+def invocation(op, arguments, resolve, output, *, proof_mode="native"):
     """Both the API and worker reconstruct argv from trusted field names."""
     validate(op, arguments)
     args = arguments.copy()
     shape = fields(op)
-    argv = ["nocompiler", *op.split("."), "--kernel-only"]
+    argv = ["nocompiler", *op.split(".")]
+    if proof_mode == "kernel":
+        argv.append("--kernel-only")
+    elif proof_mode != "native":
+        raise ValueError("Invalid proof mode")
     if "mem" in shape:
         args.setdefault("mem", "4G")
     if "timeout" in shape:

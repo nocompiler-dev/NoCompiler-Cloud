@@ -28,7 +28,7 @@ def register(commands):
             "--kernel-only",
             action="store_true",
             default=argparse.SUPPRESS,
-            help="Always enabled on Cloud",
+            help="Use kernel reduction for proofs (default: native)",
         )
         if op not in p.SHAPES:
             groups[key] = parser.add_subparsers(required=True)
@@ -69,6 +69,7 @@ def register(commands):
 
 def prepare(args, upload):
     op = args.operation
+    proof_mode = "kernel" if getattr(args, "kernel_only", False) else "native"
     raw = {k: vars(args)[k] for k in p.fields(op) if k in vars(args)}
     timeout = int(raw.get("timeout", getattr(args, "cloud_timeout", 1800)))
     if not 60 <= timeout <= 3600:
@@ -124,7 +125,7 @@ def prepare(args, upload):
                     "operation": op,
                     "arguments": preview,
                     "timeout": timeout,
-                    "proof_mode": "kernel",
+                    "proof_mode": proof_mode,
                 }
             )
         )
@@ -140,7 +141,7 @@ def prepare(args, upload):
         raise ValueError("Inputs exceed 64 MiB")
     ids = {file: upload(file) for file in inputs}
     wire = encode(lambda path: ids[Path(path)])
-    body = {"operation": op, "timeout": timeout}
+    body = {"operation": op, "timeout": timeout, "proof_mode": proof_mode}
     if (
         op == "equiv.prove"
         and wire.keys() <= {"orig", "cand", "target", "function", "timeout", "keep"}
@@ -153,5 +154,5 @@ def prepare(args, upload):
             function=wire.get("function"),
         )
     else:
-        body.update(arguments=wire, proof_mode="kernel")
+        body.update(arguments=wire)
     return body, outputs

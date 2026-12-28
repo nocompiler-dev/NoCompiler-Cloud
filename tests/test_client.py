@@ -91,3 +91,25 @@ def test_proof_options(monkeypatch, tmp_path):
         with pytest.raises(SystemExit):
             cli.run()
     upload.assert_not_called()
+
+
+def test_mode_on_simple_and_extended_jobs(monkeypatch, tmp_path):
+    import sys
+
+    monkeypatch.chdir(tmp_path)
+    for name in ("a.s", "b.s"):
+        (tmp_path / name).write_text("ret")
+    monkeypatch.setattr(cli, "upload", lambda path: path.stem)
+    submit = Mock(return_value={"id": "job"})
+    monkeypatch.setattr(cli, "api", submit)
+    for extra in ([], ["--strategy", "path"]):
+        base = ["equiv", "prove", "a.s", "b.s", "--no-wait", *extra]
+        for pos in (None, 0, 1, 2, len(base)):
+            argv = base.copy()
+            if pos is not None:
+                argv.insert(pos, "--kernel-only")
+            monkeypatch.setattr(sys, "argv", ["nocompiler-cloud", *argv])
+            assert cli.run() == 0
+            body = submit.call_args.args[1]
+            assert ("arguments" in body) == bool(extra)
+            assert body["proof_mode"] == ("kernel" if pos is not None else "native")

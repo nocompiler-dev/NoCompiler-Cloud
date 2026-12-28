@@ -63,7 +63,18 @@ data. Do not execute downloaded files automatically.
 ## Extended verification commands (0.2.0)
 
 These commands need the updated service and client. The 0.1.0 client
-uses the two-file request above. Cloud always enables kernel-only mode.
+uses the two-file request above. Versions through 0.2.0 use kernel-only proofs.
+
+### Proof modes (0.2.1)
+
+The updated CLI sends `proof_mode` on every job. Native is the default and
+trusts Lean's compiler and runtime in addition to the kernel. Select
+`--kernel-only` to restrict proofs to the standard axioms. Both modes keep
+the independent hand-proof audit enabled. Check the reported mode and axioms.
+
+For direct API requests, set top-level `proof_mode` to `native` or `kernel`.
+When omitted, requests with `arguments` default to native. Legacy two-file
+requests retain kernel-only verification for compatibility.
 
 ```bash
 nocompiler-cloud equiv check original.s candidate.s --strategy path --outs a0
@@ -122,6 +133,7 @@ Use upload IDs in place of input filenames. Never send local output paths.
 {
   "operation": "equiv.prove",
   "timeout": 1800,
+  "proof_mode": "native",
   "arguments": {
     "orig": "original-upload-id",
     "cand": "candidate-upload-id",
