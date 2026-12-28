@@ -20,8 +20,11 @@ Each input can be up to 16 MiB. Job results are available for seven days.
 
 Send an empty JSON object `{}` to the warmup endpoint. A new request returns
 HTTP 202 and `{"state":"warming"}`. Duplicate requests return HTTP 200 with
-the current state. Every new warmup runs a fixed RISC-V check and reserves
-one job and 600 seconds of compute quota. It uses no local inputs.
+the current state. One warmup prepares the Lean modules used by RISC-V,
+AArch64 and Thumb verification in the same session, then runs a small
+native RISC-V proof to exercise the toolchain. It uses no local inputs and
+reserves one job and 600 seconds of compute quota. Individual proofs may
+still need to load additional modules or tools.
 Your verification requests queue behind preparation in the same session.
 
 `nocompiler-cloud session warmup` returns immediately. Use `--wait` to
@@ -86,6 +89,22 @@ result or a tool error. Inspect the theorem, assumptions, mode, scope and axioms
 A checker verdict alone cannot establish a Lean theorem. The ZIP includes the report
 and generated Lean, JSON and text files when available. Treat output as untrusted
 data. Do not execute downloaded files automatically.
+
+### Interpreting RV64 DAG proofs
+
+For a typed RV64 function pair, the verifier may try a stronger theorem
+first and fall back to partial equivalence if that attempt fails or runs
+out of time. Both proofs can return `status=proved` and exit code 0.
+
+- `proof=partial` establishes agreement of the specified observations if
+  both executions finish under the reported assumptions. It does not
+  establish termination or memory safety.
+- `proof=total` with `safe=true` on this path also establishes termination
+  and satisfaction of the function signatures under their preconditions.
+
+If your workflow requires the second guarantee, reject weaker results.
+Check the selected module and the actual preconditions. A generated
+`DagSafe.lean` can be present even when only `Dag.lean` was accepted.
 
 ## Extended verification commands (0.2.0)
 
