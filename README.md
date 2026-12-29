@@ -1,7 +1,9 @@
 # NoCompiler Cloud
 
+English | [日本語](README.ja.md)
+
 Run [NoCompiler](https://github.com/nocompiler-dev/NoCompiler) equivalence proofs
-remotely with Lean 4. Cloud verification requires a beta invitation.
+remotely with Lean 4. Cloud verification requires a beta invitation. [Request an invitation](https://docs.google.com/forms/d/e/1FAIpQLSftSrhXvY3lzZ2hYrx-p7Scq48PYGBibm9-HzCuOInuZdlbSQ/viewform?usp=dialog).
 You don't need AWS credentials or a local Lean installation.
 
 ## 1. Install
