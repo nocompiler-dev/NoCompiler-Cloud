@@ -5986,7 +5986,7 @@
     "args": [
       {
         "action": "append",
-        "help": "Typed assembly files (`.s`; Thumb-2 also `.lean` `ISA.Armv7EM.Typed.Fn` modules). Several files are checked as one group, with direct calls resolved across them",
+        "help": "Typed assembly files (`.s`; Thumb-2 also `.lean` `ISA.Thumb.Typed.Fn` modules). Several files are checked as one group, with direct calls resolved across them",
         "max": 18446744073709551615,
         "metavar": "FILE",
         "min": 1,
