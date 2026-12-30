@@ -2,6 +2,7 @@
 
 import re
 
+MAX_VALUES_PER_FIELD = 128
 SUFFIXES = frozenset(
     [
         ".s",
@@ -194,8 +195,8 @@ def validate(op, args):
                 raise ValueError(f"Expected an enabled switch or output for {name}")
             continue
         values = value if token.endswith("+") else [value]
-        if not isinstance(values, list) or not 1 <= len(values) <= 16:
-            raise ValueError(f"Expected 1 to 16 values for {name}")
+        if not isinstance(values, list) or not 1 <= len(values) <= MAX_VALUES_PER_FIELD:
+            raise ValueError(f"Expected 1 to {MAX_VALUES_PER_FIELD} values for {name}")
         for text in values:
             if (
                 not isinstance(text, str)

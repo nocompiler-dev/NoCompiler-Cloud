@@ -80,8 +80,16 @@ def test_proof_options(monkeypatch, tmp_path):
         "outs": "",
     }
     assert body["proof_mode"] == "kernel"
+    # statrs poly16 has 16 coefficients and one scalar input.
+    bounds = [f"[x0+{8 * i}]:1" for i in range(16)] + ["d0:0.125"]
+    for inputs in (bounds, [f"[x0+{8 * i}]:1" for i in range(128)]):
+        flags = [arg for bound in inputs for arg in ("--fp-in", bound)]
+        monkeypatch.setattr(sys, "argv", args + ["--approx", "5.45e-7"] + flags)
+        assert cli.main() == 0
+        assert submit.call_args.args[1]["arguments"]["fp-in"] == inputs
     upload.reset_mock()
     for flags in [
+        ["--pre", "a0 <u 8"] * 129,
         ["--pre", " (raw)"],
         ["--fp32"],
         ["--timeout", "1"],

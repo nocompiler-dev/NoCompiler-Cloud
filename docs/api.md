@@ -163,7 +163,7 @@ CLI's stdout, stderr and exit code. The client prints the job ID on stderr.
   establish a theorem unrelated to your program. Use `--for` for program binding.
 - Up to 16 files totaling 64 MiB per job, 16 MiB each. Accepted suffixes are
   .s, .elf, .so, .a, .o, .rel, .lem, .lean, .cert, .json, .jsonl, .ann, .txt,
-  .toml and .bin. Use at most 16 values per repeated field and 2,048 characters
+  .toml and .bin. With client 0.2.4 and an updated service, use at most 128 values per repeated field and 2,048 characters
   per value. The JSON request limit is 16 KiB. The Lean memory limit is at most
   4G. Each output stream is limited to 1 MiB, the serialized result to 2 MiB
   and generated files to 32 MiB.
