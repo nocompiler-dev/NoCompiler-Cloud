@@ -60,6 +60,15 @@ def register(commands):
                 if arg.get("action") == "store_true":
                     opts.pop("metavar", None)
             parser.add_argument(*keys, **opts)
+        if "lemmas" in p.fields(op):
+            parser.add_argument(
+                "--lean-file",
+                dest="lean-file",
+                action="append",
+                default=argparse.SUPPRESS,
+                metavar="FILE",
+                help="Upload a .lean file referenced by basename in --lemmas (repeatable)",
+            )
         if "timeout" not in p.fields(op):
             parser.add_argument("--timeout", dest="cloud_timeout", default="1800")
         if "keep" not in p.fields(op):
@@ -71,6 +80,10 @@ def prepare(args, upload):
     op = args.operation
     proof_mode = "kernel" if getattr(args, "kernel_only", False) else "native"
     raw = {k: vars(args)[k] for k in p.fields(op) if k in vars(args)}
+    if "lean-file" in raw:
+        if any("=" in Path(path).name for path in raw["lean-file"]):
+            raise ValueError("Invalid Lean basename")
+        raw["lean-file"] = [f"{Path(path).name}={path}" for path in raw["lean-file"]]
     timeout = int(raw.get("timeout", getattr(args, "cloud_timeout", 1800)))
     if not 60 <= timeout <= 3600:
         raise ValueError("Timeout must be 60 to 3600 seconds")
@@ -139,6 +152,14 @@ def prepare(args, upload):
         total += file.stat().st_size
     if total > 64 * 1024**2:
         raise ValueError("Inputs exceed 64 MiB")
+    if "lemmas" in raw:
+        names = p.lean_files(raw)
+
+        def check_lemma(path):
+            p.rewrite_lemmas(Path(path).read_bytes().decode(), {k: k for k in names})
+            return path
+
+        p.map_files(op, "lemmas", raw["lemmas"], check_lemma)
     ids = {file: upload(file) for file in inputs}
     wire = encode(lambda path: ids[Path(path)])
     body = {"operation": op, "timeout": timeout, "proof_mode": proof_mode}

@@ -148,6 +148,29 @@ directory for `--keep` or a .zip path to retain the whole bundle. Use
 from proof export go into a new Generated/ directory by default. Use -o to request a single file. The worker forwards the
 CLI's stdout, stderr and exit code. The client prints the job ID on stderr.
 
+### Lean files referenced by lemmas (0.2.5)
+
+For a lemma containing `(proof lean ColorDivNormalized.lean colour_div)`, pass
+both files explicitly. You can keep the files in different local directories.
+
+```bash
+nocompiler-cloud equiv prove original.s candidate.s --cert proof.cert \
+  --lemmas colour.lem --lean-file lean/ColorDivNormalized.lean
+```
+
+Repeat `--lean-file` for each source. Use unique, case-sensitive basenames
+in the lemma. Start with an ASCII letter, digit or underscore and use only
+letters, digits, underscores, dots and hyphens before the `.lean` suffix.
+The client checks references before uploading. It never follows paths in
+the lemma to find files. The worker checks the references again and replaces
+each registered basename with the generated filename in a separate copy.
+Imports are not bundled automatically.
+
+For direct API calls, set `arguments.lemmas` to the lemma upload ID and
+`arguments["lean-file"]` to a list of `BASENAME.lean=UPLOAD_ID` strings.
+Each attachment counts toward the job's file and byte limits. The worker
+consumes this mapping without passing a new flag to the local verifier.
+
 ### Limits and trust
 
 - The service excludes hidden commands and options, analyze, compile,

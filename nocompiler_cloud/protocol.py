@@ -72,6 +72,7 @@ INPUTS = {
     "object",
     "cert",
     "lemmas",
+    "lean-file",
     "annotations",
     "contract",
     "elf",
@@ -122,7 +123,10 @@ CHOICES = {
 def fields(op):
     if op not in SHAPES:
         raise ValueError("Unsupported Cloud operation")
-    return {token.strip("!@+?"): token for token in SHAPES[op].split()}
+    shape = {token.strip("!@+?"): token for token in SHAPES[op].split()}
+    if "lemmas" in shape:
+        shape["lean-file"] = "lean-file+"  # Cloud metadata, never a verifier flag.
+    return shape
 
 
 def restriction(op, name):
@@ -152,6 +156,9 @@ def output_name(op, name, args=None):
 
 def map_files(op, name, value, resolve):
     """Rewrite only the path part of a file, selector, mapping or file list."""
+    if name == "lean-file":
+        alias, _, path = value.partition("=")
+        return alias + "=" + str(resolve(path))
     if name == "annotations" and value.count(",") != 1:
         raise ValueError("--annotations needs two files")
     multiple = name in ("annotations", "cert", "lemmas") or (
@@ -167,12 +174,46 @@ def map_files(op, name, value, resolve):
                 raise ValueError("Invalid function mapping")
             prefix = key + "="
         path, colon, selector = part.partition(":")
+        if colon and name == "lemmas":
+            raise ValueError("Unexpected lemma selector")
         if colon and not re.fullmatch(r"[A-Za-z0-9_.$,:+-]{1,256}", selector):
             raise ValueError("Invalid input selector")
         if not path:
             raise ValueError("Empty file name")
         result.append(prefix + str(resolve(path)) + colon + selector)
     return ",".join(result)
+
+
+def lean_files(args):
+    files = {}
+    for item in args.get("lean-file", []):
+        alias, _, key = item.partition("=")
+        if not key or not re.fullmatch(r"[A-Za-z0-9_][A-Za-z0-9_.-]*\.lean", alias):
+            raise ValueError("Expected a simple .lean filename")
+        if alias in files:
+            raise ValueError("Duplicate --lean-file basename")
+        files[alias] = key
+    if files and "lemmas" not in args:
+        raise ValueError("--lean-file requires --lemmas")
+    return files
+
+
+def rewrite_lemmas(text, names):
+    # Match rules.rs sexps: semicolon comments end at LF, atoms at whitespace
+    # or parentheses. Never use an atom as a filesystem path.
+    if re.search(r"[\x1c-\x1f]", text):
+        raise ValueError("Invalid lemma whitespace")
+    text = re.sub(r";[^\n]*", "", text)
+
+    def replace(match):
+        alias = match[2]
+        if alias not in names:
+            raise ValueError(
+                "Unregistered Lean reference: pass --lean-file for each basename"
+            )
+        return match[1] + names[alias]
+
+    return re.sub(r"(\(\s*proof\s+lean\s+)([^()\s]+)", replace, text)
 
 
 def validate(op, args):
@@ -242,6 +283,7 @@ def validate(op, args):
                 or "\\" in text
             ):
                 raise ValueError(f"Unexpected path for {name}")
+    lean_files(args)
     if (
         "target" in args
         and op != "proof.export"
@@ -287,7 +329,9 @@ def validate(op, args):
         raise ValueError("--for and --candidate must be used together")
 
 
-def invocation(op, arguments, resolve, output, *, proof_mode="native"):
+def invocation(
+    op, arguments, resolve, output, *, proof_mode="native", resolve_lemma=None
+):
     """Both the API and worker reconstruct argv from trusted field names."""
     validate(op, arguments)
     args = arguments.copy()
@@ -310,7 +354,12 @@ def invocation(op, arguments, resolve, output, *, proof_mode="native"):
             argv.append("--" + name)
             continue
         for value in args[name] if token.endswith("+") else [args[name]]:
-            if output_name(op, name, args) and value is True:
+            if name == "lean-file":
+                resolve(value.partition("=")[2])
+                continue
+            if name == "lemmas" and resolve_lemma:
+                value = map_files(op, name, value, resolve_lemma)
+            elif output_name(op, name, args) and value is True:
                 value = str(output(output_name(op, name, args)))
             elif is_input(op, name):
                 value = map_files(op, name, value, resolve)

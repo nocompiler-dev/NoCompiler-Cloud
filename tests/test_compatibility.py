@@ -151,3 +151,32 @@ def test_save(tmp_path):
     with pytest.raises(ValueError):
         artifacts.save(data.getvalue(), {"proof": tmp_path / "proof"})
     assert not (tmp_path / "outside").exists()
+
+
+def test_explicit_lean_files(parse, tmp_path):
+    (tmp_path / "b.lem").write_text(
+        "(goal a (proof lean p.lean A))\n(goal b (proof lean b.lean B))"
+    )
+    (tmp_path / "b.lean").write_text("test")
+    args = parse(
+        "equiv prove a.s b.s --lemmas b.lem --lean-file ./p.lean --lean-file b.lean"
+    )
+    body, _ = commands.prepare(args, lambda p: "id-" + p.name)
+    assert body["arguments"]["lean-file"] == ["p.lean=id-p.lean", "b.lean=id-b.lean"]
+
+
+@pytest.mark.parametrize(
+    "flags",
+    [
+        "--lemmas b.lem",
+        "--lean-file p.lean",
+        "--lemmas b.lem --lean-file p.lean --lean-file p.lean",
+        "--lemmas b.lem --lean-file a.s",
+    ],
+)
+def test_lean_rejection_before_upload(flags, parse, tmp_path):
+    (tmp_path / "b.lem").write_text("(goal a (proof lean p.lean A))")
+    upload = Mock()
+    with pytest.raises(ValueError):
+        commands.prepare(parse("equiv prove a.s b.s " + flags), upload)
+    upload.assert_not_called()
